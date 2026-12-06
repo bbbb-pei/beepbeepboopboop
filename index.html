@@ -4,34 +4,45 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>beepbeepboopboop</title>
-  <meta name="description" content="Join the beepbeepboopboop mailing list.">
+  <meta name="description" content="Join the beepbeepboopboop mailing list for events and tickets.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath fill='%23e8e8e6' d='M0 0h1v1H0zM4 0h1v1H4zM1 1h3v1H1zM0 2h1v1H0zM2 2h1v1H2zM4 2h1v1H4zM1 3h3v1H1zM0 4h1v1H0zM4 4h1v1H4z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <main class="container">
     <header>
       <h1>beepbeepboopboop</h1>
-      <p class="tagline">party time</p>
+      <p class="meta dim">party time</p>
+      <div class="instrument">
+        <!-- 5×5 glyph: js/main.js redraws the pattern on every load,
+             js/synth.js plays a note when a lit square is hovered (once sound is on) -->
+        <div class="glyph" id="glyph" aria-hidden="true">
+          <i class="on"></i><i></i><i></i><i></i><i class="on"></i>
+          <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+          <i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i>
+          <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+          <i class="on"></i><i></i><i></i><i></i><i class="on"></i>
+        </div>
+        <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" hidden>sound off</button>
+      </div>
     </header>
 
     <section class="signup" aria-labelledby="signup-heading">
-      <h2 id="signup-heading">Join the mailing list</h2>
-      <p>Get updates about events and tickets.</p>
+      <h2 id="signup-heading">mailing list</h2>
+      <p class="dim">receive info about events</p>
 
-      <!-- BUTTONDOWN EMBED START
-           Replace everything between START and END with the embed code
-           from Buttondown (Settings → Embedding), or just change
-           YOUR_BUTTONDOWN_USERNAME below (it appears twice). -->
+      <!-- BUTTONDOWN EMBED START -->
       <form
-        action="https://buttondown.com/api/emails/embed-subscribe/YOUR_BUTTONDOWN_USERNAME"
+        action="https://buttondown.com/api/emails/embed-subscribe/beepbeepboopboop"
         method="post"
         target="popupwindow"
-        onsubmit="window.open('https://buttondown.com/YOUR_BUTTONDOWN_USERNAME', 'popupwindow')"
+        onsubmit="window.open('https://buttondown.com/beepbeepboopboop', 'popupwindow')"
         class="embeddable-buttondown-form"
       >
         <label for="bd-email">Email</label>
-        <input type="email" name="email" id="bd-email" placeholder="you@example.com" required>
-        <input type="submit" value="Subscribe">
+        <input type="email" name="email" id="bd-email" placeholder="you@domain" autocomplete="email" required>
+        <input type="submit" value="subscribe">
       </form>
       <!-- BUTTONDOWN EMBED END -->
     </section>
@@ -40,9 +51,10 @@
   </main>
 
   <footer class="container">
-    <p>&copy; <span id="year"></span> beepbeepboopboop</p>
+    <p class="dim">&copy; <span id="year">2026</span> beepbeepboopboop</p>
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/synth.js"></script>
 </body>
 </html>

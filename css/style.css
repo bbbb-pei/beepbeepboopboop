@@ -5,29 +5,77 @@
 }
 
 :root {
-  --bg: #111;
-  --fg: #f4f4f4;
-  --muted: #aaa;
-  --accent: #ff4fa3;
-  --radius: 6px;
+  --bg: #0b0b0c;
+  --fg: #e8e8e6;
+  --dim: #6c6c6a;
+  --line: #2a2a2b;
+  --grid: rgba(255, 255, 255, 0.045);
+  --signal: #a8f0c6; /* used sparingly: focus + glyph */
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f4f1;
+    --fg: #141414;
+    --dim: #8a8a86;
+    --line: #d6d6d1;
+    --grid: rgba(0, 0, 0, 0.06);
+    --signal: #1f7a4d;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background-color: var(--bg);
+  /* faint dot grid */
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -12px -12px;
   color: var(--fg);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.5;
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* registration marks in the four corners */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 16px;
+  pointer-events: none;
+  --m: var(--dim);
+  background:
+    linear-gradient(var(--m), var(--m)) top left / 9px 1px,
+    linear-gradient(var(--m), var(--m)) top left / 1px 9px,
+    linear-gradient(var(--m), var(--m)) top right / 9px 1px,
+    linear-gradient(var(--m), var(--m)) top right / 1px 9px,
+    linear-gradient(var(--m), var(--m)) bottom left / 9px 1px,
+    linear-gradient(var(--m), var(--m)) bottom left / 1px 9px,
+    linear-gradient(var(--m), var(--m)) bottom right / 9px 1px,
+    linear-gradient(var(--m), var(--m)) bottom right / 1px 9px;
+  background-repeat: no-repeat;
+  opacity: 0.6;
+}
+
+.dim {
+  color: var(--dim);
 }
 
 .container {
   width: 100%;
-  max-width: 32rem;
+  max-width: 28rem;
   margin: 0 auto;
-  padding: 2rem 1.25rem;
+  padding: 2.5rem 1.5rem;
 }
 
 main {
@@ -35,34 +83,101 @@ main {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  text-align: center;
+}
+
+/* ---------- header ---------- */
+
+.instrument {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 2.25rem;
+}
+
+.glyph {
+  display: grid;
+  grid-template-columns: repeat(5, 10px);
+  gap: 2px;
+  touch-action: none; /* lets a finger drag across it without scrolling */
+}
+
+.glyph i {
+  width: 10px;
+  height: 10px;
+  background: var(--line);
+  transition: background-color 0.35s;
+}
+
+.glyph i.on {
+  background: var(--signal);
+}
+
+.glyph i.hit {
+  background: var(--fg);
+  transition: none;
+}
+
+.sound-on .glyph {
+  cursor: crosshair;
+}
+
+.sound-toggle {
+  padding: 0;
+  font: inherit;
+  font-size: 12px;
+  color: var(--dim);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.sound-toggle:hover,
+.sound-toggle[aria-pressed="true"] {
+  color: var(--fg);
+}
+
+.sound-toggle:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: 3px;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(2rem, 8vw, 3rem);
-  letter-spacing: -0.02em;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
-.tagline {
-  margin: 0.25rem 0 2.5rem;
-  color: var(--muted);
+.meta {
+  margin: 0.25rem 0 0;
+}
+
+/* ---------- signup ---------- */
+
+.signup {
+  margin-top: 3rem;
 }
 
 h2 {
-  margin: 0 0 0.25rem;
-  font-size: 1.25rem;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 500;
 }
 
 .signup p {
-  margin: 0 0 1rem;
-  color: var(--muted);
+  margin: 0.25rem 0 1.25rem;
 }
 
-/* Buttondown form */
 .embeddable-buttondown-form {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  border: 1px solid var(--line);
+  transition: border-color 0.15s;
+}
+
+.embeddable-buttondown-form:focus-within {
+  border-color: var(--signal);
 }
 
 .embeddable-buttondown-form label {
@@ -74,38 +189,58 @@ h2 {
   white-space: nowrap;
 }
 
-.embeddable-buttondown-form input[type="email"] {
-  flex: 1 1 14rem;
-  padding: 0.75rem 1rem;
+.embeddable-buttondown-form input {
   font: inherit;
-  color: var(--fg);
-  background: #1d1d1d;
-  border: 1px solid #333;
-  border-radius: var(--radius);
+  color: inherit;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
-.embeddable-buttondown-form input[type="email"]:focus {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+.embeddable-buttondown-form input[type="email"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  background: transparent;
+  outline: none;
+}
+
+.embeddable-buttondown-form input[type="email"]::placeholder {
+  color: var(--dim);
 }
 
 .embeddable-buttondown-form input[type="submit"] {
-  flex: 0 0 auto;
-  padding: 0.75rem 1.25rem;
-  font: inherit;
-  font-weight: 600;
-  color: #111;
-  background: var(--accent);
-  border: 0;
-  border-radius: var(--radius);
+  flex: none;
+  padding: 0.8rem 1rem;
+  background: transparent;
+  border-left: 1px solid var(--line);
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
 }
 
-.embeddable-buttondown-form input[type="submit"]:hover {
-  filter: brightness(1.1);
+.embeddable-buttondown-form input[type="submit"]:hover,
+.embeddable-buttondown-form input[type="submit"]:focus-visible {
+  background: var(--fg);
+  color: var(--bg);
+  outline: none;
 }
+
+/* ---------- footer ---------- */
 
 footer {
-  color: var(--muted);
-  font-size: 0.875rem;
+  font-size: 12px;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }
