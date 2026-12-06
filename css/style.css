@@ -228,6 +228,73 @@ h2 {
   outline: none;
 }
 
+.embeddable-buttondown-form input[type="submit"]:disabled {
+  color: var(--dim);
+  cursor: default;
+}
+
+.embeddable-buttondown-form[hidden] {
+  display: none;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.signup .form-status {
+  margin: 0;
+  padding: 0.8rem 0;
+  border: 1px solid var(--line);
+}
+
+.signup .note {
+  margin: 1.25rem 0 0;
+  font-size: 12px;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--fg);
+  text-decoration-color: var(--signal);
+}
+
+a:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* ---------- text pages (privacy) ---------- */
+
+.text-page {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.text-page .back {
+  margin: 0 0 3rem;
+  font-size: 12px;
+}
+
+.text-page h1 {
+  margin-bottom: 0.5rem;
+}
+
+.text-page h2 {
+  margin-top: 2rem;
+}
+
+.text-page p {
+  margin: 0.25rem 0 0;
+}
+
 /* ---------- footer ---------- */
 
 footer {
