@@ -228,25 +228,6 @@ h2 {
   outline: none;
 }
 
-.embeddable-buttondown-form input[type="submit"]:disabled {
-  color: var(--dim);
-  cursor: default;
-}
-
-.embeddable-buttondown-form[hidden] {
-  display: none;
-}
-
-.form-status:empty {
-  display: none;
-}
-
-.signup .form-status {
-  margin: 0;
-  padding: 0.8rem 0;
-  border: 1px solid var(--line);
-}
-
 .signup .note {
   margin: 1.25rem 0 0;
   font-size: 12px;
@@ -269,6 +250,21 @@ a:focus-visible {
 a:focus-visible {
   outline: 1px solid var(--signal);
   outline-offset: 2px;
+}
+
+/* ---------- message pages (check-inbox, confirmed) ---------- */
+
+.message {
+  margin-top: 3rem;
+}
+
+.message p {
+  margin: 0.25rem 0 0;
+}
+
+.message .back {
+  margin-top: 2rem;
+  font-size: 12px;
 }
 
 /* ---------- text pages (privacy) ---------- */

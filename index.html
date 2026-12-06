@@ -32,20 +32,19 @@
       <h2 id="signup-heading">mailing list</h2>
       <p class="dim">receive an email when an event is announced</p>
 
-      <!-- BUTTONDOWN FORM: js/signup.js sends it in the background and shows
-           the message below instead. Without JavaScript it posts to Buttondown normally. -->
+      <!-- BUTTONDOWN FORM: posts to Buttondown in the same tab. Buttondown then sends
+           people to check-inbox.html, and to confirmed.html after they confirm
+           (set in Buttondown: subscription_redirect_url / subscription_confirmation_redirect_url). -->
       <form
         action="https://buttondown.com/api/emails/embed-subscribe/beepbeepboopboop"
         method="post"
         class="embeddable-buttondown-form"
-        id="signup-form"
       >
         <label for="bd-email">Email</label>
         <input type="email" name="email" id="bd-email" placeholder="email" autocomplete="email" required>
         <input type="hidden" name="embed" value="1">
         <input type="submit" value="subscribe">
       </form>
-      <p class="form-status" id="signup-status" role="status" aria-live="polite"></p>
 
       <p class="note dim">
         your email is only used for event announcements.
@@ -66,6 +65,5 @@
 
   <script src="js/main.js"></script>
   <script src="js/synth.js"></script>
-  <script src="js/signup.js"></script>
 </body>
 </html>
