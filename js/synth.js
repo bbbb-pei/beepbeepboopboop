@@ -36,7 +36,7 @@
 
     // echo with darkening repeats, for the spacey tail
     var send = ctx.createGain();
-    send.gain.value = 0.35;
+    send.gain.value = 0.15;
     var delay = ctx.createDelay(1);
     delay.delayTime.value = 0.375;
     var feedback = ctx.createGain();
