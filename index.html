@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>beepbeepboopboop</title>
+  <meta name="description" content="Join the beepbeepboopboop mailing list.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>beepbeepboopboop</h1>
+      <p class="tagline">party time</p>
+    </header>
+
+    <section class="signup" aria-labelledby="signup-heading">
+      <h2 id="signup-heading">Join the mailing list</h2>
+      <p>Get updates about events and tickets.</p>
+
+      <!-- BUTTONDOWN EMBED START
+           Replace everything between START and END with the embed code
+           from Buttondown (Settings → Embedding), or just change
+           YOUR_BUTTONDOWN_USERNAME below (it appears twice). -->
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/YOUR_BUTTONDOWN_USERNAME"
+        method="post"
+        target="popupwindow"
+        onsubmit="window.open('https://buttondown.com/YOUR_BUTTONDOWN_USERNAME', 'popupwindow')"
+        class="embeddable-buttondown-form"
+      >
+        <label for="bd-email">Email</label>
+        <input type="email" name="email" id="bd-email" placeholder="you@example.com" required>
+        <input type="submit" value="Subscribe">
+      </form>
+      <!-- BUTTONDOWN EMBED END -->
+    </section>
+
+    <!-- Future sections (events, tickets) can go here. -->
+  </main>
+
+  <footer class="container">
+    <p>&copy; <span id="year"></span> beepbeepboopboop</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
