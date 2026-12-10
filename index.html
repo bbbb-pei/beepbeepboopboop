@@ -13,11 +13,11 @@
 <body>
   <main class="container">
     <header>
-      <h1>beepbeepboopboop</h1>
-      <p class="meta dim">party time</p>
+      <!-- SYNTH: hidden for now. To bring it back, uncomment this block and the
+           js/synth.js script tag at the bottom of the page.
+           5×5 glyph: js/main.js redraws the pattern on every load,
+           js/synth.js plays a note when a lit square is hovered (once sound is on).
       <div class="instrument">
-        <!-- 5×5 glyph: js/main.js redraws the pattern on every load,
-             js/synth.js plays a note when a lit square is hovered (once sound is on) -->
         <div class="glyph" id="glyph" aria-hidden="true">
           <i class="on"></i><i></i><i></i><i></i><i class="on"></i>
           <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
@@ -33,6 +33,9 @@
           </svg>
         </button>
       </div>
+      -->
+      <h1>beepbeepboopboop</h1>
+      <p class="meta dim">party time</p>
     </header>
 
     <svg class="divider" viewBox="0 0 96 12" width="96" height="12" aria-hidden="true" focusable="false">
@@ -77,6 +80,6 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/synth.js"></script>
+  <!-- <script src="js/synth.js"></script> -->
 </body>
 </html>
