@@ -25,3 +25,18 @@ document.getElementById("year").textContent = new Date().getFullYear();
     cells[i].classList.toggle("on", bits[i]);
   }
 })();
+
+// Sublittoral animation plays once and stops on its last frame (no loop attribute).
+// With reduced motion, skip straight to that last frame.
+(function () {
+  var video = document.querySelector(".series-animation");
+  if (!video || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  function showLastFrame() {
+    video.pause();
+    video.currentTime = Math.max(0, video.duration - 0.05); // a hair before the very end, which some browsers show blank
+  }
+
+  if (video.readyState >= 1) showLastFrame();
+  else video.addEventListener("loadedmetadata", showLastFrame);
+})();

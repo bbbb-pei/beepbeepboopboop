@@ -1,3 +1,24 @@
 /* Sublittoral series styles.
    Loaded only on /sublittoral/ pages, after style.css. Override the colour
    variables here (both dark and light mode) once the series branding is in. */
+
+.series-animation {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1.5rem;
+}
+
+/* The video is glowing light on black. "screen" drops the black out so it
+   sits on the page background. Dark mode only: on white, screen would wash
+   the whole video out, so light mode keeps the black box. */
+.series-animation {
+  mix-blend-mode: screen;
+}
+
+@media (prefers-color-scheme: light) {
+  .series-animation {
+    mix-blend-mode: normal;
+  }
+}
