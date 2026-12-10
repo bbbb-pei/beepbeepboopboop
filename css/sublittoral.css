@@ -69,6 +69,13 @@
   transition-delay: 4s; /* the text follows 1.5s after the full lockup */
 }
 
+/* more room under the logos on phones */
+@media (max-width: 600px) {
+  .series-under {
+    padding-top: calc(clamp(48px, 10vw, 110px) + 3rem);
+  }
+}
+
 /* keep lines a readable length inside the wide stage */
 .series-under > * {
   max-width: 36rem;
