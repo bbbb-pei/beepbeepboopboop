@@ -4,24 +4,87 @@
   box-sizing: border-box;
 }
 
+/* Dark mode (default) */
 :root {
-  --bg: #0b0b0c;
-  --fg: #e8e8e6;
-  --dim: #6c6c6a;
-  --line: #2a2a2b;
-  --grid: rgba(255, 255, 255, 0.045);
-  --signal: #a8f0c6; /* used sparingly: focus + glyph */
+  /* Backgrounds and surfaces */
+  --color-bg:              #031519;
+  --color-surface:         #051d1f;
+  --color-surface-raised:  #042f33;
+  --color-surface-hover:   #074449;
+  --color-grid:            rgba(255, 255, 255, 0.045);
+
+  /* Borders */
+  --color-border-subtle:   #145f64; /* decorative only, 2.53:1 */
+  --color-border-strong:   #0e7f86; /* controls, 3.91:1 */
+
+  /* Text */
+  --color-text:            #ffffff; /* 18.66:1 */
+  --color-text-muted:      #7a9a9d; /* 6.16:1 on bg; fails on surface-hover (3.59:1) */
+  --color-text-on-fill:    #031519; /* on primary 9.10:1, secondary 6.37:1, accent 6.33:1 */
+
+  /* Primary */
+  --color-primary:         #10c8d4; /* fill, 9.10:1 */
+  --color-primary-hover:   #5eebf3; /* 13.02:1 */
+  --color-primary-text:    #10c8d4; /* links and coloured text */
+  --color-primary-tint:    rgba(16, 200, 212, 0.15);
+
+  /* Secondary */
+  --color-secondary:       #27a6b0; /* 6.37:1 */
+  --color-secondary-hover: #52b8c0; /* 7.98:1 */
+  --color-secondary-text:  #27a6b0;
+  --color-secondary-tint:  rgba(39, 166, 176, 0.15);
+
+  /* Accent: red clay */
+  --color-accent:          #e07a5f; /* 6.33:1 */
+  --color-accent-hover:    #e6957f; /* 7.97:1 */
+  --color-accent-text:     #e07a5f;
+  --color-accent-tint:     rgba(224, 122, 95, 0.15);
+
+  /* Highlight: focus rings, lit glyph cells, focused borders (non-text, needs 3:1) */
+  --color-highlight:       var(--color-primary);
+
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
+/* Light mode */
 @media (prefers-color-scheme: light) {
   :root {
-    --bg: #f4f4f1;
-    --fg: #141414;
-    --dim: #8a8a86;
-    --line: #d6d6d1;
-    --grid: rgba(0, 0, 0, 0.06);
-    --signal: #1f7a4d;
+    /* Backgrounds and surfaces */
+    --color-bg:              #ffffff;
+    --color-surface:         #f1fcfc;
+    --color-surface-raised:  #e2f8fa;
+    --color-surface-hover:   #cff4f6;
+    --color-grid:            rgba(3, 21, 25, 0.06);
+
+    /* Borders */
+    --color-border-subtle:   #9cc7c9; /* decorative only, 1.84:1 */
+    --color-border-strong:   #548f93; /* controls, 3.67:1 on bg, 3.13:1 on surface-hover */
+
+    /* Text */
+    --color-text:            #031519; /* 18.66:1 */
+    --color-text-muted:      #4f6b6d; /* 5.74:1 on bg, 4.90:1 on surface-hover */
+    --color-text-on-fill:    #031519; /* unchanged: fills stay the same */
+
+    /* Primary: fill unchanged, darker shade for text. Hovers go darker in light mode. */
+    --color-primary:         #10c8d4; /* fill with dark text, 9.10:1 */
+    --color-primary-hover:   #0eb3be; /* fill with dark text, 7.30:1 */
+    --color-primary-text:    #0b6e75; /* 6.00:1 on bg, 5.12:1 on surface-hover */
+    --color-primary-tint:    rgba(16, 200, 212, 0.15);
+
+    /* Secondary */
+    --color-secondary:       #27a6b0; /* fill with dark text, 6.37:1 */
+    --color-secondary-hover: #1f939c; /* fill with dark text, 5.08:1 */
+    --color-secondary-text:  #145f64; /* 7.37:1 on bg */
+    --color-secondary-tint:  rgba(39, 166, 176, 0.15);
+
+    /* Accent: red clay */
+    --color-accent:          #e07a5f; /* fill with dark text, 6.33:1 */
+    --color-accent-hover:    #d4694d; /* fill with dark text, 5.27:1 */
+    --color-accent-text:     #a8472f; /* 5.82:1 on bg */
+    --color-accent-tint:     rgba(224, 122, 95, 0.15);
+
+    /* Bright primary is only 2.05:1 on white, so use the text shade */
+    --color-highlight:       var(--color-primary-text);
   }
 }
 
@@ -35,12 +98,12 @@ body {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg);
+  background-color: var(--color-bg);
   /* faint dot grid */
-  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-image: radial-gradient(var(--color-grid) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: -12px -12px;
-  color: var(--fg);
+  color: var(--color-text);
   font-family: var(--mono);
   font-size: 14px;
   line-height: 1.6;
@@ -53,7 +116,7 @@ body::before {
   position: fixed;
   inset: 16px;
   pointer-events: none;
-  --m: var(--dim);
+  --m: var(--color-text-muted);
   background:
     linear-gradient(var(--m), var(--m)) top left / 9px 1px,
     linear-gradient(var(--m), var(--m)) top left / 1px 9px,
@@ -68,7 +131,7 @@ body::before {
 }
 
 .dim {
-  color: var(--dim);
+  color: var(--color-text-muted);
 }
 
 .container {
@@ -106,16 +169,16 @@ main {
 .glyph i {
   width: 10px;
   height: 10px;
-  background: var(--line);
+  background: var(--color-border-subtle);
   transition: background-color 0.35s;
 }
 
 .glyph i.on {
-  background: var(--signal);
+  background: var(--color-highlight);
 }
 
 .glyph i.hit {
-  background: var(--fg);
+  background: var(--color-text);
   transition: none;
 }
 
@@ -127,7 +190,7 @@ main {
   padding: 0;
   font: inherit;
   font-size: 12px;
-  color: var(--dim);
+  color: var(--color-text-muted);
   background: none;
   border: 0;
   cursor: pointer;
@@ -135,11 +198,11 @@ main {
 
 .sound-toggle:hover,
 .sound-toggle[aria-pressed="true"] {
-  color: var(--fg);
+  color: var(--color-text);
 }
 
 .sound-toggle:focus-visible {
-  outline: 1px solid var(--signal);
+  outline: 1px solid var(--color-highlight);
   outline-offset: 3px;
 }
 
@@ -172,12 +235,12 @@ h2 {
 
 .embeddable-buttondown-form {
   display: flex;
-  border: 1px solid var(--line);
+  border: 1px solid var(--color-border-strong);
   transition: border-color 0.15s;
 }
 
 .embeddable-buttondown-form:focus-within {
-  border-color: var(--signal);
+  border-color: var(--color-highlight);
 }
 
 .embeddable-buttondown-form label {
@@ -209,22 +272,22 @@ h2 {
 }
 
 .embeddable-buttondown-form input[type="email"]::placeholder {
-  color: var(--dim);
+  color: var(--color-text-muted);
 }
 
 .embeddable-buttondown-form input[type="submit"] {
   flex: none;
   padding: 0.8rem 1rem;
   background: transparent;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--color-border-strong);
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s;
 }
 
 .embeddable-buttondown-form input[type="submit"]:hover,
 .embeddable-buttondown-form input[type="submit"]:focus-visible {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--color-primary);
+  color: var(--color-text-on-fill);
   outline: none;
 }
 
@@ -236,19 +299,19 @@ h2 {
 a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: var(--color-border-subtle);
   text-underline-offset: 3px;
   transition: color 0.15s, text-decoration-color 0.15s;
 }
 
 a:hover,
 a:focus-visible {
-  color: var(--fg);
-  text-decoration-color: var(--signal);
+  color: var(--color-text);
+  text-decoration-color: var(--color-highlight);
 }
 
 a:focus-visible {
-  outline: 1px solid var(--signal);
+  outline: 1px solid var(--color-highlight);
   outline-offset: 2px;
 }
 
