@@ -35,8 +35,11 @@
       </div>
     </header>
 
-    <section class="signup" aria-labelledby="signup-heading">
-      <h2 id="signup-heading">mailing list</h2>
+    <svg class="divider" viewBox="0 0 96 12" width="96" height="12" aria-hidden="true" focusable="false">
+      <path d="M0 6Q6 0 12 6T24 6T36 6T48 6T60 6T72 6T84 6T96 6" />
+    </svg>
+
+    <section class="signup" aria-label="mailing list">
       <p class="dim">receive an email when an event is announced</p>
 
       <!-- BUTTONDOWN FORM: posts to Buttondown in the same tab. Buttondown then sends
@@ -53,10 +56,13 @@
         <input type="submit" value="subscribe">
       </form>
 
+      <!-- each item is kept whole so lines only break at the separators -->
       <p class="note dim">
-        your email is only used for event announcements.
-        never shared or sold. no tracking.
-        unsubscribe anytime &middot; <a href="privacy.html">privacy</a>
+        <span>event announcements only</span> &middot;
+        <span>never shared</span> &middot;
+        <span>no tracking</span> &middot;
+        <span>unsubscribe anytime</span> &middot;
+        <a href="privacy.html">privacy</a>
       </p>
     </section>
 
