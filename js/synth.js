@@ -135,7 +135,6 @@
     else ctx.suspend();
 
     toggle.setAttribute("aria-pressed", String(enabled));
-    toggle.textContent = enabled ? "sound on" : "sound off";
     document.body.classList.toggle("sound-on", enabled);
   });
 })();

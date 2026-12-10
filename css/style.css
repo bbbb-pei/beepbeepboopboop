@@ -178,7 +178,7 @@ main {
 }
 
 .glyph i.hit {
-  background: var(--color-text);
+  background: var(--color-accent); /* the cell that's sounding */
   transition: none;
 }
 
@@ -187,13 +187,33 @@ main {
 }
 
 .sound-toggle {
-  padding: 0;
-  font: inherit;
-  font-size: 12px;
+  display: inline-flex;
+  padding: 4px;
   color: var(--color-text-muted);
   background: none;
   border: 0;
   cursor: pointer;
+}
+
+.sound-toggle[hidden] {
+  display: none;
+}
+
+.sound-toggle svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.sound-toggle .waves,
+.sound-toggle[aria-pressed="true"] .mute {
+  display: none;
+}
+
+.sound-toggle[aria-pressed="true"] .waves {
+  display: inline;
 }
 
 .sound-toggle:hover,

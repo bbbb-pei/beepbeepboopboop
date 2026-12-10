@@ -25,7 +25,13 @@
           <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
           <i class="on"></i><i></i><i></i><i></i><i class="on"></i>
         </div>
-        <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" hidden>sound off</button>
+        <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="Sound" title="Sound" hidden>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+            <path class="speaker" d="M2 6h3l4-3v10l-4-3H2z" />
+            <path class="waves" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.5 6.5 0 0 1 0 9" />
+            <path class="mute" d="M11 6l4 4M15 6l-4 4" />
+          </svg>
+        </button>
       </div>
     </header>
 
