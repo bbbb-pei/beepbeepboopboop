@@ -27,16 +27,37 @@ document.getElementById("year").textContent = new Date().getFullYear();
 })();
 
 // Sublittoral animation plays once and stops on its last frame (no loop attribute).
-// With reduced motion, skip straight to that last frame.
+// When it finishes, the logo and full lockup fade in and the video fades out
+// (timing is in css/sublittoral.css).
+// With reduced motion, skip straight to the last frame and show them at once.
 (function () {
   var video = document.querySelector(".series-animation");
-  if (!video || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var marks = document.querySelector(".series-marks");
+  if (!video) return;
+
+  var stage = document.querySelector(".series-stage");
+
+  // fade the marks in, and the video out to show the layer underneath
+  function reveal() {
+    if (marks) marks.classList.remove("is-waiting");
+    if (stage) stage.classList.remove("is-waiting");
+  }
 
   function showLastFrame() {
     video.pause();
     video.currentTime = Math.max(0, video.duration - 0.05); // a hair before the very end, which some browsers show blank
   }
 
-  if (video.readyState >= 1) showLastFrame();
-  else video.addEventListener("loadedmetadata", showLastFrame);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (video.readyState >= 1) showLastFrame();
+    else video.addEventListener("loadedmetadata", showLastFrame);
+    reveal();
+    return;
+  }
+
+  video.addEventListener("ended", reveal);
+  // if the video can't play (load error, or autoplay blocked e.g. in low power mode), don't leave the marks hidden
+  video.addEventListener("error", reveal);
+  var playing = video.play();
+  if (playing && playing.catch) playing.catch(reveal);
 })();

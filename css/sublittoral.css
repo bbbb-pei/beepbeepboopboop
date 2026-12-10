@@ -2,12 +2,100 @@
    Loaded only on /sublittoral/ pages, after style.css. Override the colour
    variables here (both dark and light mode) once the series branding is in. */
 
+/* Logo and full lockup, side by side at the top, centred.
+   Both share one height (the lockup is much wider), which scales with the screen.
+   They float over the top of the page instead of taking up space, so on landing
+   the video sits at the top on its own. They land over the empty top strip of the
+   video, which is fading out as they fade in. */
+.text-page {
+  position: relative;
+}
+
+.series-marks {
+  position: absolute;
+  top: 2.5rem; /* same as the container's top padding */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 4rem);
+  width: min(92vw, 1100px);
+  z-index: 1;
+}
+
+.series-mark {
+  display: block;
+  height: clamp(48px, 10vw, 110px);
+  width: auto;
+  min-width: 0;
+  transition: opacity 2.5s ease;
+  transition-delay: 1s; /* the logo starts 1s after the video begins fading out */
+}
+
+/* hidden until the animation has played; the full lockup follows the logo */
+.series-marks.is-waiting .series-mark {
+  opacity: 0;
+}
+
+.series-mark + .series-mark {
+  transition-delay: 2.5s; /* the full lockup follows 1.5s after the logo */
+}
+
+/* The stage holds the animation and, underneath it in the same spot, a layer
+   for text. Wider than the 28rem text column: 92% of the screen width, up to
+   1100px. align-self: center keeps it centred as it spills past the column. */
+.series-stage {
+  display: grid;
+  width: min(92vw, 1100px);
+  align-self: center;
+  margin-bottom: 1.5rem;
+}
+
+/* both layers sit in the same grid cell; the video is later in the page, so on top */
+.series-stage > * {
+  grid-area: 1 / 1;
+}
+
+.series-under {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  /* clear the logos floating over the top (their height plus a gap) */
+  padding-top: calc(clamp(48px, 10vw, 110px) + 1.5rem);
+  transition: opacity 2.5s ease;
+  transition-delay: 4s; /* the text follows 1.5s after the full lockup */
+}
+
+/* keep lines a readable length inside the wide stage */
+.series-under > * {
+  max-width: 36rem;
+}
+
+.series-under h2 {
+  margin-top: 0;
+}
+
 .series-animation {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  margin-bottom: 1.5rem;
+  transition: opacity 2.5s ease, visibility 0s linear 2.5s;
+}
+
+/* Once the animation has played, it fades out as the logo and full lockup fade in,
+   and the layer underneath fades in. Before that the layer stays hidden, since
+   the video's black areas are see-through. */
+.series-stage.is-waiting .series-under {
+  opacity: 0;
+}
+
+.series-stage:not(.is-waiting) .series-animation {
+  opacity: 0;
+  visibility: hidden;
 }
 
 /* The video is glowing light on black. "screen" drops the black out so it
