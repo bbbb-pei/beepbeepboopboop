@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mockup C · Sublittoral Zone</title>
+  <title>Mockup: current page · Sublittoral Zone</title>
   <!-- PLACEHOLDER: remove noindex and fill in the description once the series is announced. -->
   <meta name="robots" content="noindex">
   <meta name="description" content="">
@@ -19,21 +19,28 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2310c8d4' d='M0 0h1v1H0zM4 0h1v1H4zM1 1h3v1H1zM0 2h1v1H0zM2 2h1v1H2zM4 2h1v1H4zM1 3h3v1H1zM0 4h1v1H0zM4 4h1v1H4z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/sublittoral.css">
-  <link rel="stylesheet" href="/mockups/nav.css">
-  <link rel="stylesheet" href="/mockups/stacked.css">
+  <link rel="stylesheet" href="/mockups/mockups.css">
+  <noscript><style>
+    /* without JavaScript: show the marks and the layer underneath, skip the animation */
+    .series-marks.is-waiting .series-mark, .series-stage.is-waiting .series-under { opacity: 1; }
+    .series-stage.is-waiting .series-animation { opacity: 0; visibility: hidden; }
+  </style></noscript>
 </head>
 <body>
   <main class="container text-page">
     <!-- <p class="back dim"><a href="/">&larr; beepbeepboopboop</a></p> -->
-    <p class="back dim mockup-nav"><span><a href="/mockups/sublittoral-b/">&larr; mockup B</a></span><span><a href="/mockups/sublittoral-d/">mockup D &rarr;</a></span></p>
+    <p class="back dim mockup-nav"><span></span><a href="/mockups/">current page</a><span><a href="/mockups/s/1/">S 1 &rarr;</a></span></p>
 
-    <!-- Logo top centre, full lockup below (mockups/stacked.css). No animation in this mockup. -->
-    <div class="series-marks" aria-hidden="true">
-      <img class="series-mark" src="/sublittoral/assets/sublittoral-s-pale.png" alt="" width="846" height="790">
+    <!-- Logo, then the full lockup, fade in once the animation has played (js/main.js).
+         Without JavaScript they're shown straight away (see the noscript style in the head). -->
+    <div class="series-marks is-waiting" aria-hidden="true">
+      <img class="series-mark" src="/sublittoral/assets/sublittoral-logo-web.png" alt="" width="306" height="300">
       <img class="series-mark" src="/sublittoral/assets/sublittoral-full-web.png" alt="" width="1270" height="300">
     </div>
 
-    <div class="series-stage">
+    <!-- The animation plays once, then fades out as the marks fade in (js/main.js),
+         revealing the layer underneath. -->
+    <div class="series-stage is-waiting">
       <div class="series-under">
         <!-- text that appears once the animation fades out goes here -->
         <!-- PLACEHOLDER: lorem ipsum, replace with real copy -->
@@ -41,6 +48,8 @@
         <p class="dim">Sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
         <p class="dim">Ut enim ad minim veniam &middot; quis nostrud &middot; exercitation ullamco</p>
       </div>
+      <video class="series-animation" src="/sublittoral/assets/sublittoral-animation.mp4#t=0.37"
+        autoplay muted playsinline preload="auto" aria-hidden="true"></video>
     </div>
 
     <!-- <h1 class="visually-hidden">Sublittoral Zone</h1> -->

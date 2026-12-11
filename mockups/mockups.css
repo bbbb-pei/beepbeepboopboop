@@ -1,0 +1,55 @@
+/* Shared styles for the mockup pages, loaded after sublittoral.css. */
+
+/* ---------- nav: previous on the left, this mockup in the middle, next on the right ----------
+   Styled like the "← beepbeepboopboop" back link (.text-page .back in style.css). */
+
+.mockup-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  height: 18px; /* fixed, so the current page can push its floating logos down by an exact amount */
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.mockup-nav > :last-child {
+  text-align: right;
+}
+
+/* Current page: the logos float over the top of the page at the container's top
+   padding (sublittoral.css), so move them down past the nav (its height plus
+   its 3rem bottom margin). */
+.series-marks {
+  top: calc(2.5rem + 18px + 3rem);
+}
+
+/* ---------- logo layouts (classes on .series-marks) ----------
+   is-inline: no animation; the logos sit in the page instead of floating over the video.
+   is-stacked: logo on top, full lockup below (otherwise side by side).
+   is-varied: logo larger, full lockup smaller (otherwise both the same height). */
+
+.series-marks.is-inline {
+  position: static;
+  transform: none;
+  align-self: center;
+  margin-bottom: 2rem;
+}
+
+/* nothing floats over the text, so it doesn't need to clear the logos */
+.series-marks.is-inline + .series-stage .series-under {
+  padding-top: 0;
+}
+
+.series-marks.is-stacked {
+  flex-direction: column;
+  width: auto;
+  gap: 1.5rem;
+}
+
+.series-marks.is-varied .series-mark:first-child {
+  height: clamp(64px, 14vw, 150px);
+}
+
+.series-marks.is-varied .series-mark + .series-mark {
+  height: clamp(36px, 8vw, 85px);
+}
