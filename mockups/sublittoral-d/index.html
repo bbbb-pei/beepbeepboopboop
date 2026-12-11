@@ -19,26 +19,19 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2310c8d4' d='M0 0h1v1H0zM4 0h1v1H4zM1 1h3v1H1zM0 2h1v1H0zM2 2h1v1H2zM4 2h1v1H4zM1 3h3v1H1zM0 4h1v1H0zM4 4h1v1H4z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/sublittoral.css">
-  <noscript><style>
-    /* without JavaScript: show the marks and the layer underneath, skip the animation */
-    .series-marks.is-waiting .series-mark, .series-stage.is-waiting .series-under { opacity: 1; }
-    .series-stage.is-waiting .series-animation { opacity: 0; visibility: hidden; }
-  </style></noscript>
+  <link rel="stylesheet" href="/mockups/stacked.css">
 </head>
 <body>
   <main class="container text-page">
     <!-- <p class="back dim"><a href="/">&larr; beepbeepboopboop</a></p> -->
 
-    <!-- Logo, then the full lockup, fade in once the animation has played (js/main.js).
-         Without JavaScript they're shown straight away (see the noscript style in the head). -->
-    <div class="series-marks is-waiting" aria-hidden="true">
+    <!-- Logo top centre, full lockup below (mockups/stacked.css). No animation in this mockup. -->
+    <div class="series-marks" aria-hidden="true">
       <img class="series-mark" src="/sublittoral/assets/sublittoral-s-splash.png" alt="" width="842" height="982">
       <img class="series-mark" src="/sublittoral/assets/sublittoral-full-web.png" alt="" width="1270" height="300">
     </div>
 
-    <!-- The animation plays once, then fades out as the marks fade in (js/main.js),
-         revealing the layer underneath. -->
-    <div class="series-stage is-waiting">
+    <div class="series-stage">
       <div class="series-under">
         <!-- text that appears once the animation fades out goes here -->
         <!-- PLACEHOLDER: lorem ipsum, replace with real copy -->
@@ -46,8 +39,6 @@
         <p class="dim">Sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
         <p class="dim">Ut enim ad minim veniam &middot; quis nostrud &middot; exercitation ullamco</p>
       </div>
-      <video class="series-animation" src="/sublittoral/assets/sublittoral-animation.mp4#t=0.37"
-        autoplay muted playsinline preload="auto" aria-hidden="true"></video>
     </div>
 
     <!-- <h1 class="visually-hidden">Sublittoral Zone</h1> -->
