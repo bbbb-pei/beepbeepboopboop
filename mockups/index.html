@@ -8,6 +8,7 @@
        Pages are built from one template; layouts are classes in mockups.css. -->
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/mockups/mockups.css">
   <style>
     /* wider than the site's 28rem text column on desktop, so each group has room
        for its layout picture on the right */
@@ -53,7 +54,7 @@
 <body>
   <main class="container text-page">
     <h1>Mockups</h1>
-    <p class="dim">Sublittoral page. Seven layouts, each shown with every logo, with no animation. Use the links at the top of each page to step through them all, or "play animation" to see that page with the animation.</p>
+    <p class="dim">Sublittoral page. Seven layouts, each shown with every logo, with no animation. Use the links at the top of each page to step through them all, or "play animation" to see that page with the animation. Tap &#9825; to vote for the ones you like; everyone sees the counts.</p>
     <p><a href="/mockups/current/">current page</a> <span class="dim">&middot; as it is now, with the animation</span></p>
 
     <section class="layout-group">
@@ -112,5 +113,6 @@
       <span class="layout-thumb is-varied is-responsive" aria-hidden="true"><img src="/sublittoral/assets/sublittoral-logo-web.png" alt="" width="306" height="300"><img src="/sublittoral/assets/sublittoral-full-web.png" alt="" width="1270" height="300"></span>
     </section>
   </main>
+  <script src="/mockups/votes.js"></script>
 </body>
 </html>

@@ -81,3 +81,28 @@
     gap: 1.5rem;
   }
 }
+
+/* ---------- votes (votes.js): ♡ and a count, after a mockup's link ---------- */
+
+.vote {
+  font: inherit;
+  color: var(--color-text-muted);
+  background: none;
+  border: 0;
+  padding: 0 0 0 0.4em;
+  cursor: pointer;
+}
+
+.vote:hover,
+.vote:focus-visible,
+.vote.is-voted {
+  color: var(--color-accent-text);
+}
+
+.vote.is-voted {
+  cursor: default;
+}
+
+.vote-count {
+  margin-left: 0.25em;
+}
