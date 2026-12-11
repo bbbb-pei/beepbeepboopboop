@@ -126,10 +126,6 @@
   color: var(--color-accent-text);
 }
 
-.vote.is-voted {
-  cursor: default;
-}
-
 .vote-count {
   margin-left: 0.25em;
 }

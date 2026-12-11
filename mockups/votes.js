@@ -1,17 +1,23 @@
 // Votes on the mockups: one ♡ per mockup, with a running count anyone can see.
+// Tap ♡ to vote, tap ♥ again to take the vote back.
+//
 // Counts are kept by Abacus (abacus.jasoncameron.dev), a free counter service:
-// /get reads a count, /hit adds one (and creates the counter on the first vote).
+// /get reads a counter, /hit adds one (and creates the counter the first time).
+// Counters can only go up, so each mockup has two: votes ("s-pale-3") and
+// votes taken back ("s-pale-3-un"). The count shown is votes minus taken back.
 // Counters expire after 6 months without use, which is fine for a review.
 //
-// On a mockup page the vote button goes centred under the text, large; on the
-// index it goes under each mockup's link. Each browser can vote for each mockup once
-// (remembered in localStorage), so a double tap doesn't count twice.
+// Because counters only go up, a reply that arrives late can't lower a count:
+// the higher of the two numbers always wins.
 //
-// Abacus allows 30 requests per 10 seconds per visitor. The index shows 30
-// counts, so it asks for them all at once; any that are turned away (say, if
-// the visitor has just come from a mockup page) wait and try again. The last
-// counts seen are kept in localStorage and shown straight away while the
-// fresh ones load.
+// On a mockup page the vote button goes centred under the text, large; on the
+// index it goes under each mockup's link. Each browser remembers which mockups
+// it has voted for (localStorage), so a double tap doesn't count twice.
+//
+// Abacus allows 30 requests per 10 seconds per visitor. The index has 30
+// mockups, so it asks for all the vote counters first, then the taken-back
+// ones; any turned away wait and try again. The last counts seen are kept in
+// localStorage and shown straight away while the fresh ones load.
 (function () {
   var API = "https://abacus.jasoncameron.dev";
   var NS = "bbbb-mockups-88c82a36"; // random suffix so the counters aren't easy to guess
@@ -24,21 +30,15 @@
     return m ? m[1] + "-" + m[2] : null;
   }
 
-  function voted(key) {
-    try { return localStorage.getItem("voted:" + key) === "1"; } catch (e) { return false; }
+  function load(name) {
+    try { return localStorage.getItem(name); } catch (e) { return null; }
   }
 
-  function remember(key) {
-    try { localStorage.setItem("voted:" + key, "1"); } catch (e) {}
-  }
-
-  // last counts seen, shown while the fresh ones load
-  function cached(key) {
-    try { return localStorage.getItem("votes:" + key); } catch (e) { return null; }
-  }
-
-  function cache(key, value) {
-    try { localStorage.setItem("votes:" + key, String(value)); } catch (e) {}
+  function save(name, value) {
+    try {
+      if (value === null) localStorage.removeItem(name);
+      else localStorage.setItem(name, String(value));
+    } catch (e) {}
   }
 
   function request(path, onValue, tries) {
@@ -49,7 +49,7 @@
           if (tries < TRIES) setTimeout(function () { request(path, onValue, tries + 1); }, RETRY);
           return null;
         }
-        if (res.status === 404) return { value: 0 }; // nobody has voted yet
+        if (res.status === 404) return { value: 0 }; // counter not made yet
         return res.ok ? res.json() : null;
       })
       .then(function (data) {
@@ -58,40 +58,78 @@
       .catch(function () {}); // offline or service down: the count stays as it was
   }
 
+  // the taken-back counters are asked for after every vote counter on the page
+  var later = [];
+
   function addButton(place, key, label) {
     var button = document.createElement("button");
     button.type = "button";
     button.className = "vote";
-    button.setAttribute("aria-label", "Vote for " + label);
     var heart = document.createElement("span");
     var count = document.createElement("span");
     count.className = "vote-count";
     button.appendChild(heart);
     button.appendChild(count);
 
-    function show(isVoted) {
-      heart.textContent = isVoted ? "♥" : "♡";
-      button.classList.toggle("is-voted", isVoted);
-      button.disabled = isVoted;
-    }
-    show(voted(key));
+    // the two counters, starting from the last values this browser saw
+    var votes = Number(load("votes:" + key)) || 0;
+    var takenBack = Number(load("unvotes:" + key)) || 0;
+    var seen = load("votes:" + key) !== null;
 
-    function setCount(value) {
-      count.textContent = value;
-      cache(key, value);
+    function showCount() {
+      if (seen) count.textContent = Math.max(0, votes - takenBack);
     }
-    var last = cached(key);
-    if (last !== null) count.textContent = last;
+
+    function setVotes(value) {
+      votes = Math.max(votes, value);
+      seen = true;
+      save("votes:" + key, votes);
+      showCount();
+    }
+
+    function setTakenBack(value) {
+      takenBack = Math.max(takenBack, value);
+      save("unvotes:" + key, takenBack);
+      showCount();
+    }
+
+    function isVoted() {
+      return load("voted:" + key) === "1";
+    }
+
+    function showVoted() {
+      var on = isVoted();
+      heart.textContent = on ? "♥" : "♡";
+      button.classList.toggle("is-voted", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+      button.setAttribute("aria-label", (on ? "Take back your vote for " : "Vote for ") + label);
+    }
 
     button.addEventListener("click", function () {
-      if (voted(key)) return;
-      remember(key);
-      show(true);
-      request("/hit/" + NS + "/" + key, setCount);
+      if (isVoted()) {
+        save("voted:" + key, null);
+        // only count it as taken back if there's a vote showing to take back
+        // (if the vote never reached the counter, there's nothing to undo)
+        if (votes - takenBack > 0) {
+          takenBack += 1; // show it straight away; the reply confirms it
+          showCount();
+          request("/hit/" + NS + "/" + key + "-un", setTakenBack);
+        }
+      } else {
+        save("voted:" + key, "1");
+        votes += 1;
+        seen = true;
+        showCount();
+        request("/hit/" + NS + "/" + key, setVotes);
+      }
+      showVoted();
     });
 
+    showVoted();
+    showCount();
     place(button);
-    request("/get/" + NS + "/" + key, setCount);
+    request("/get/" + NS + "/" + key, setVotes);
+    later.push(function () { request("/get/" + NS + "/" + key + "-un", setTakenBack); });
   }
 
   // mockup page: centred under the text, on its own line
@@ -114,4 +152,6 @@
       })(links[i]);
     }
   }
+
+  for (var j = 0; j < later.length; j++) later[j]();
 })();
