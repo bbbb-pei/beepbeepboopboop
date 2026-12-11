@@ -9,11 +9,22 @@
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="/css/style.css">
   <style>
-    /* a small picture of each layout (logo and full lockup) beside its heading */
-    .layout-heading {
+    /* wider than the site's 28rem text column on desktop, so each group has room
+       for its layout picture on the right */
+    .container {
+      max-width: 44rem;
+    }
+    /* each layout: heading and links on the left, a small picture of the layout
+       (logo and full lockup) on the right */
+    .layout-group {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 1.5rem;
+      margin-top: 2rem; /* the space above each heading, moved here so the picture centres on the group */
+    }
+    .layout-group h2 {
+      margin-top: 0;
     }
     .layout-thumb {
       flex: none;
@@ -45,47 +56,61 @@
     <p class="dim">Sublittoral page. Seven layouts, each shown with every logo, with no animation. Use the links at the top of each page to step through them all, or "play animation" to see that page with the animation.</p>
     <p><a href="/mockups/current/">current page</a> <span class="dim">&middot; as it is now, with the animation</span></p>
 
-    <h2 class="layout-heading">
+    <section class="layout-group">
+      <div>
+        <h2>1 <span class="dim">&middot; side by side, same size</span></h2>
+        <p><a href="/mockups/current/1/">current</a> &middot; <a href="/mockups/s/1/">S</a> &middot; <a href="/mockups/s-pale/1/">S pale</a> &middot; <a href="/mockups/s-splash/1/">S splash</a> &middot; <a href="/mockups/s-text/1/">S text</a></p>
+      </div>
       <span class="layout-thumb" aria-hidden="true"><img src="/sublittoral/assets/sublittoral-logo-web.png" alt="" width="306" height="300"><img src="/sublittoral/assets/sublittoral-full-web.png" alt="" width="1270" height="300"></span>
-      <span>1 <span class="dim">&middot; side by side, same size</span></span>
-    </h2>
-    <p><a href="/mockups/current/1/">current</a> &middot; <a href="/mockups/s/1/">S</a> &middot; <a href="/mockups/s-pale/1/">S pale</a> &middot; <a href="/mockups/s-splash/1/">S splash</a> &middot; <a href="/mockups/s-text/1/">S text</a></p>
+    </section>
 
-    <h2 class="layout-heading">
+    <section class="layout-group">
+      <div>
+        <h2>2 <span class="dim">&middot; side by side, logo larger, full smaller</span></h2>
+        <p><a href="/mockups/current/2/">current</a> &middot; <a href="/mockups/s/2/">S</a> &middot; <a href="/mockups/s-pale/2/">S pale</a> &middot; <a href="/mockups/s-splash/2/">S splash</a> &middot; <a href="/mockups/s-text/2/">S text</a></p>
+      </div>
       <span class="layout-thumb is-varied" aria-hidden="true"><img src="/sublittoral/assets/sublittoral-logo-web.png" alt="" width="306" height="300"><img src="/sublittoral/assets/sublittoral-full-web.png" alt="" width="1270" height="300"></span>
-      <span>2 <span class="dim">&middot; side by side, logo larger, full smaller</span></span>
-    </h2>
-    <p><a href="/mockups/current/2/">current</a> &middot; <a href="/mockups/s/2/">S</a> &middot; <a href="/mockups/s-pale/2/">S pale</a> &middot; <a href="/mockups/s-splash/2/">S splash</a> &middot; <a href="/mockups/s-text/2/">S text</a></p>
+    </section>
 
-    <h2 class="layout-heading">
+    <section class="layout-group">
+      <div>
+        <h2>3 <span class="dim">&middot; logo on top, full below, same size</span></h2>
+        <p><a href="/mockups/current/3/">current</a> &middot; <a href="/mockups/s/3/">S</a> &middot; <a href="/mockups/s-pale/3/">S pale</a> &middot; <a href="/mockups/s-splash/3/">S splash</a> &middot; <a href="/mockups/s-text/3/">S text</a></p>
+      </div>
       <span class="layout-thumb is-stacked" aria-hidden="true"><img src="/sublittoral/assets/sublittoral-logo-web.png" alt="" width="306" height="300"><img src="/sublittoral/assets/sublittoral-full-web.png" alt="" width="1270" height="300"></span>
-      <span>3 <span class="dim">&middot; logo on top, full below, same size</span></span>
-    </h2>
-    <p><a href="/mockups/current/3/">current</a> &middot; <a href="/mockups/s/3/">S</a> &middot; <a href="/mockups/s-pale/3/">S pale</a> &middot; <a href="/mockups/s-splash/3/">S splash</a> &middot; <a href="/mockups/s-text/3/">S text</a></p>
+    </section>
 
-    <h2 class="layout-heading">
+    <section class="layout-group">
+      <div>
+        <h2>4 <span class="dim">&middot; logo on top, full below, logo larger, full smaller</span></h2>
+        <p><a href="/mockups/current/4/">current</a> &middot; <a href="/mockups/s/4/">S</a> &middot; <a href="/mockups/s-pale/4/">S pale</a> &middot; <a href="/mockups/s-splash/4/">S splash</a> &middot; <a href="/mockups/s-text/4/">S text</a></p>
+      </div>
       <span class="layout-thumb is-stacked is-varied" aria-hidden="true"><img src="/sublittoral/assets/sublittoral-logo-web.png" alt="" width="306" height="300"><img src="/sublittoral/assets/sublittoral-full-web.png" alt="" width="1270" height="300"></span>
-      <span>4 <span class="dim">&middot; logo on top, full below, logo larger, full smaller</span></span>
-    </h2>
-    <p><a href="/mockups/current/4/">current</a> &middot; <a href="/mockups/s/4/">S</a> &middot; <a href="/mockups/s-pale/4/">S pale</a> &middot; <a href="/mockups/s-splash/4/">S splash</a> &middot; <a href="/mockups/s-text/4/">S text</a></p>
+    </section>
 
-    <h2 class="layout-heading">
+    <section class="layout-group">
+      <div>
+        <h2>5 <span class="dim">&middot; side by side, logo smaller, full larger</span></h2>
+        <p><a href="/mockups/current/5/">current</a> &middot; <a href="/mockups/s/5/">S</a> &middot; <a href="/mockups/s-pale/5/">S pale</a> &middot; <a href="/mockups/s-splash/5/">S splash</a> &middot; <a href="/mockups/s-text/5/">S text</a></p>
+      </div>
       <span class="layout-thumb is-logo-small" aria-hidden="true"><img src="/sublittoral/assets/sublittoral-logo-web.png" alt="" width="306" height="300"><img src="/sublittoral/assets/sublittoral-full-web.png" alt="" width="1270" height="300"></span>
-      <span>5 <span class="dim">&middot; side by side, logo smaller, full larger</span></span>
-    </h2>
-    <p><a href="/mockups/current/5/">current</a> &middot; <a href="/mockups/s/5/">S</a> &middot; <a href="/mockups/s-pale/5/">S pale</a> &middot; <a href="/mockups/s-splash/5/">S splash</a> &middot; <a href="/mockups/s-text/5/">S text</a></p>
+    </section>
 
-    <h2 class="layout-heading">
+    <section class="layout-group">
+      <div>
+        <h2>6 <span class="dim">&middot; logo on top, full below, logo smaller, full larger</span></h2>
+        <p><a href="/mockups/current/6/">current</a> &middot; <a href="/mockups/s/6/">S</a> &middot; <a href="/mockups/s-pale/6/">S pale</a> &middot; <a href="/mockups/s-splash/6/">S splash</a> &middot; <a href="/mockups/s-text/6/">S text</a></p>
+      </div>
       <span class="layout-thumb is-stacked is-logo-small" aria-hidden="true"><img src="/sublittoral/assets/sublittoral-logo-web.png" alt="" width="306" height="300"><img src="/sublittoral/assets/sublittoral-full-web.png" alt="" width="1270" height="300"></span>
-      <span>6 <span class="dim">&middot; logo on top, full below, logo smaller, full larger</span></span>
-    </h2>
-    <p><a href="/mockups/current/6/">current</a> &middot; <a href="/mockups/s/6/">S</a> &middot; <a href="/mockups/s-pale/6/">S pale</a> &middot; <a href="/mockups/s-splash/6/">S splash</a> &middot; <a href="/mockups/s-text/6/">S text</a></p>
+    </section>
 
-    <h2 class="layout-heading">
+    <section class="layout-group">
+      <div>
+        <h2>7 <span class="dim">&middot; side by side, logo larger, full smaller (like 2); stacks on phones (like 4)</span></h2>
+        <p><a href="/mockups/current/7/">current</a> &middot; <a href="/mockups/s/7/">S</a> &middot; <a href="/mockups/s-pale/7/">S pale</a> &middot; <a href="/mockups/s-splash/7/">S splash</a> &middot; <a href="/mockups/s-text/7/">S text</a></p>
+      </div>
       <span class="layout-thumb is-varied is-responsive" aria-hidden="true"><img src="/sublittoral/assets/sublittoral-logo-web.png" alt="" width="306" height="300"><img src="/sublittoral/assets/sublittoral-full-web.png" alt="" width="1270" height="300"></span>
-      <span>7 <span class="dim">&middot; side by side, logo larger, full smaller (like 2); stacks on phones (like 4)</span></span>
-    </h2>
-    <p><a href="/mockups/current/7/">current</a> &middot; <a href="/mockups/s/7/">S</a> &middot; <a href="/mockups/s-pale/7/">S pale</a> &middot; <a href="/mockups/s-splash/7/">S splash</a> &middot; <a href="/mockups/s-text/7/">S text</a></p>
+    </section>
   </main>
 </body>
 </html>
