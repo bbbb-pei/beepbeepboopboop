@@ -37,8 +37,9 @@
    is-stacked: logo on top, full lockup below (otherwise side by side).
    is-varied: logo larger, full lockup smaller (otherwise both the same height).
    is-logo-small: logo a bit smaller than the full lockup.
-   is-responsive: side by side on wider screens, stacked on phones (max-width 600px,
-   the same phone breakpoint as sublittoral.css). */
+   is-responsive: layout 7, side by side on wider screens, stacked on phones. Every
+   layout now stacks on phones (below), so on phones 7 is the same as 2.
+   Phones are max-width 600px, the same breakpoint as sublittoral.css. */
 
 .series-marks.is-inline {
   position: static;
@@ -74,8 +75,11 @@
   height: clamp(56px, 12vw, 130px);
 }
 
+/* Phones: every layout stacks, logo on top and full lockup below. On phones the
+   side-by-side layouts look like their stacked partners: 1 like 3, 2 and 7 like 4,
+   5 like 6. */
 @media (max-width: 600px) {
-  .series-marks.is-responsive {
+  .series-marks.is-inline {
     flex-direction: column;
     width: auto;
     gap: 1.5rem;
