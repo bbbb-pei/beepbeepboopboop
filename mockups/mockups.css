@@ -16,6 +16,15 @@
   text-align: right;
 }
 
+/* "play animation" link, centred on its own line under the nav (mockups.js) */
+.text-page .mockup-nav:has(+ .mockup-play) {
+  margin-bottom: 0.5rem;
+}
+
+.text-page .mockup-play {
+  text-align: center;
+}
+
 /* Current page: the logos float over the top of the page at the container's top
    padding (sublittoral.css), so move them down past the nav (its height plus
    its 3rem bottom margin). */
