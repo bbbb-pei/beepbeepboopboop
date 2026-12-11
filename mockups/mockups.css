@@ -74,26 +74,26 @@
 }
 
 /* Phones: every layout stacks, logo on top and full lockup below. On phones the
-   side-by-side layouts look like their stacked partners: 1 like 3, 2 like 4, 5 like 6.
+   side-by-side layouts look like their stacked partners: 1 like 4, 2 like 5, 3 like 6.
    The logo is sized by height (--logo-h) and the full lockup by width, as a share of
    the text column (--full-w; the column is the screen minus the container's 1.5rem
    padding each side). The gap is 18% of the logo's height. Whole lockup stays under
    about 250px tall, so the text starts on the first screen. */
 @media (max-width: 600px) {
   .series-marks.is-inline {
-    --logo-h: 80px; /* layouts 1 and 3: same size */
+    --logo-h: 80px; /* layouts 1 and 4: same size */
     --full-w: 0.75;
     flex-direction: column;
     width: auto;
     gap: calc(var(--logo-h) * 0.18);
   }
 
-  .series-marks.is-inline.is-varied { /* layouts 2 and 4: logo larger */
+  .series-marks.is-inline.is-varied { /* layouts 2 and 5: logo larger */
     --logo-h: 120px;
     --full-w: 0.7;
   }
 
-  .series-marks.is-inline.is-logo-small { /* layouts 5 and 6: logo smaller */
+  .series-marks.is-inline.is-logo-small { /* layouts 3 and 6: logo smaller */
     --logo-h: 56px;
     --full-w: 0.85;
   }
