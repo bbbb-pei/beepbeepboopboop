@@ -7,12 +7,16 @@
 // index it goes under each mockup's link. Each browser can vote for each mockup once
 // (remembered in localStorage), so a double tap doesn't count twice.
 //
-// Abacus allows about 30 requests per 10 seconds per visitor, and the index
-// shows 30 counts, so requests go out one at a time, a little apart.
+// Abacus allows 30 requests per 10 seconds per visitor. The index shows 30
+// counts, so it asks for them all at once; any that are turned away (say, if
+// the visitor has just come from a mockup page) wait and try again. The last
+// counts seen are kept in localStorage and shown straight away while the
+// fresh ones load.
 (function () {
   var API = "https://abacus.jasoncameron.dev";
   var NS = "bbbb-mockups-88c82a36"; // random suffix so the counters aren't easy to guess
-  var GAP = 350; // ms between requests, to stay under the rate limit
+  var RETRY = 2000; // ms to wait after being rate limited
+  var TRIES = 8; // enough to outlast a full 10-second rate-limit window
 
   // the mockup a path points to, e.g. /mockups/s-pale/3/ -> "s-pale-3"
   function keyFor(path) {
@@ -28,33 +32,30 @@
     try { localStorage.setItem("voted:" + key, "1"); } catch (e) {}
   }
 
-  // one request at a time; votes jump the queue
-  var queue = [];
-  var busy = false;
-
-  function request(path, onValue, urgent) {
-    queue[urgent ? "unshift" : "push"]({ path: path, onValue: onValue });
-    if (!busy) next();
+  // last counts seen, shown while the fresh ones load
+  function cached(key) {
+    try { return localStorage.getItem("votes:" + key); } catch (e) { return null; }
   }
 
-  function next() {
-    var job = queue.shift();
-    if (!job) { busy = false; return; }
-    busy = true;
-    fetch(API + job.path)
+  function cache(key, value) {
+    try { localStorage.setItem("votes:" + key, String(value)); } catch (e) {}
+  }
+
+  function request(path, onValue, tries) {
+    tries = tries || 1;
+    fetch(API + path)
       .then(function (res) {
         if (res.status === 429) { // rate limited: try again shortly
-          queue.unshift(job);
+          if (tries < TRIES) setTimeout(function () { request(path, onValue, tries + 1); }, RETRY);
           return null;
         }
         if (res.status === 404) return { value: 0 }; // nobody has voted yet
         return res.ok ? res.json() : null;
       })
       .then(function (data) {
-        if (data && typeof data.value === "number") job.onValue(data.value);
+        if (data && typeof data.value === "number") onValue(data.value);
       })
-      .catch(function () {}) // offline or service down: the count just stays blank
-      .then(function () { setTimeout(next, GAP); });
+      .catch(function () {}); // offline or service down: the count stays as it was
   }
 
   function addButton(place, key, label) {
@@ -75,15 +76,22 @@
     }
     show(voted(key));
 
+    function setCount(value) {
+      count.textContent = value;
+      cache(key, value);
+    }
+    var last = cached(key);
+    if (last !== null) count.textContent = last;
+
     button.addEventListener("click", function () {
       if (voted(key)) return;
       remember(key);
       show(true);
-      request("/hit/" + NS + "/" + key, function (value) { count.textContent = value; }, true);
+      request("/hit/" + NS + "/" + key, setCount);
     });
 
     place(button);
-    request("/get/" + NS + "/" + key, function (value) { count.textContent = value; });
+    request("/get/" + NS + "/" + key, setCount);
   }
 
   // mockup page: centred under the text, on its own line
