@@ -26,7 +26,8 @@
 /* ---------- logo layouts (classes on .series-marks) ----------
    is-inline: no animation; the logos sit in the page instead of floating over the video.
    is-stacked: logo on top, full lockup below (otherwise side by side).
-   is-varied: logo larger, full lockup smaller (otherwise both the same height). */
+   is-varied: logo larger, full lockup smaller (otherwise both the same height).
+   is-logo-small: logo a bit smaller than the full lockup. */
 
 .series-marks.is-inline {
   position: static;
@@ -52,4 +53,12 @@
 
 .series-marks.is-varied .series-mark + .series-mark {
   height: clamp(36px, 8vw, 85px);
+}
+
+.series-marks.is-logo-small .series-mark:first-child {
+  height: clamp(40px, 8vw, 85px);
+}
+
+.series-marks.is-logo-small .series-mark + .series-mark {
+  height: clamp(56px, 12vw, 130px);
 }
