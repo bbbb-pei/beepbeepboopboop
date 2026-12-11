@@ -133,3 +133,21 @@
 .vote-count {
   margin-left: 0.25em;
 }
+
+/* on a mockup page: larger, centred under the text, easy to tap */
+.text-page .vote-row {
+  margin-top: 1.5rem;
+}
+
+.vote-row .vote {
+  font-size: 1.5rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+}
+
+.vote-row .vote.is-voted {
+  border-color: var(--color-accent);
+}

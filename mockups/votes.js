@@ -3,12 +3,12 @@
 // /get reads a count, /hit adds one (and creates the counter on the first vote).
 // Counters expire after 6 months without use, which is fine for a review.
 //
-// On a mockup page the vote button goes next to "play animation"; on the index
-// it goes after each mockup's link. Each browser can vote for each mockup once
+// On a mockup page the vote button goes centred under the text, large; on the
+// index it goes under each mockup's link. Each browser can vote for each mockup once
 // (remembered in localStorage), so a double tap doesn't count twice.
 //
 // Abacus allows about 30 requests per 10 seconds per visitor, and the index
-// shows 35 counts, so requests go out one at a time, a little apart.
+// shows 30 counts, so requests go out one at a time, a little apart.
 (function () {
   var API = "https://abacus.jasoncameron.dev";
   var NS = "bbbb-mockups-88c82a36"; // random suffix so the counters aren't easy to guess
@@ -57,7 +57,7 @@
       .then(function () { setTimeout(next, GAP); });
   }
 
-  function addButton(after, key, label) {
+  function addButton(place, key, label) {
     var button = document.createElement("button");
     button.type = "button";
     button.className = "vote";
@@ -82,21 +82,28 @@
       request("/hit/" + NS + "/" + key, function (value) { count.textContent = value; }, true);
     });
 
-    after.insertAdjacentElement("afterend", button);
+    place(button);
     request("/get/" + NS + "/" + key, function (value) { count.textContent = value; });
   }
 
-  // mockup page: next to "play animation"
-  var play = document.querySelector(".mockup-play a");
+  // mockup page: centred under the text, on its own line
+  var under = document.querySelector(".series-under");
   var here = keyFor(location.pathname);
-  if (play && here) {
-    addButton(play, here, document.title.replace(/^Mockup: | · .*$/g, ""));
+  if (under && here) {
+    var row = document.createElement("p");
+    row.className = "vote-row";
+    under.appendChild(row);
+    addButton(function (b) { row.appendChild(b); }, here, document.title.replace(/^Mockup: | · .*$/g, ""));
   }
 
-  // index: after each mockup's link
-  var links = document.querySelectorAll(".layout-group p a");
+  // index: under each mockup's link
+  var links = document.querySelectorAll(".layout-options a");
   for (var i = 0; i < links.length; i++) {
     var key = keyFor(links[i].getAttribute("href"));
-    if (key) addButton(links[i], key, links[i].textContent + " " + key.replace(/^.*-/, ""));
+    if (key) {
+      (function (link) {
+        addButton(function (b) { link.insertAdjacentElement("afterend", b); }, key, link.textContent + " " + key.replace(/^.*-/, ""));
+      })(links[i]);
+    }
   }
 })();
