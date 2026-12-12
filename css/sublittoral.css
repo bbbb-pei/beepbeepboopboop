@@ -2,6 +2,73 @@
    Loaded only on /sublittoral/ pages, after style.css. Override the colour
    variables here (both dark and light mode) once the series branding is in. */
 
+/* Underwater background, in place of the dot grid.
+   A soft glow of surface light sits at the top, and a few light shafts fan
+   down from above and fade out before the middle of the screen, so the text
+   sits on plain background. The shafts sway slowly unless reduced motion is on. */
+:root {
+  --sea-glow:  rgba(16, 200, 212, 0.09);   /* surface light at the top */
+  --sea-ray:   rgba(94, 235, 243, 0.045);  /* light shafts */
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --sea-glow:  rgba(16, 200, 212, 0.10);
+    --sea-ray:   rgba(255, 255, 255, 0.55); /* light shafts read as brighter water */
+  }
+}
+
+body {
+  background-image: none; /* no dot grid */
+}
+
+@property --ray-sway {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+body::after {
+  content: "";
+  position: absolute; /* top of the page, scrolls away with it */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    /* shafts from a point above the top left of the screen */
+    conic-gradient(from calc(150deg + var(--ray-sway)) at 35% -40%,
+      transparent 0deg,
+      var(--sea-ray) 3deg, transparent 6deg,
+      transparent 13deg, var(--sea-ray) 15deg, transparent 17deg,
+      transparent 24deg, var(--sea-ray) 28deg, transparent 33deg,
+      transparent 41deg, var(--sea-ray) 43deg, transparent 45deg,
+      transparent 360deg),
+    /* fewer, wider shafts from above the top right */
+    conic-gradient(from calc(165deg - var(--ray-sway)) at 70% -50%,
+      transparent 0deg,
+      transparent 8deg, var(--sea-ray) 12deg, transparent 16deg,
+      transparent 30deg, var(--sea-ray) 32deg, transparent 35deg,
+      transparent 360deg),
+    /* surface glow */
+    radial-gradient(ellipse 90% 45% at 50% 0%, var(--sea-glow), transparent 70%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::after {
+    animation: ray-sway 14s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ray-sway {
+  from { --ray-sway: -2deg; }
+  to   { --ray-sway: 2deg; }
+}
+
 /* Logo and full lockup, side by side at the top, centred.
    Both share one height (the lockup is much wider), which scales with the screen.
    They float over the top of the page instead of taking up space, so on landing
