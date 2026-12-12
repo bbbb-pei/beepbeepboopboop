@@ -86,7 +86,7 @@ body::after {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: clamp(2rem, 6vw, 4rem);
+  gap: clamp(1rem, 3vw, 2rem);
   width: min(92vw, 1100px);
   z-index: 1;
 }
