@@ -24,7 +24,7 @@
   video.setAttribute("playsinline", "");
   video.setAttribute("preload", "auto");
   video.setAttribute("aria-hidden", "true");
-  video.src = "/sublittoral/assets/sublittoral-animation.mp4#t=0.37";
+  video.src = "/sublittoral/assets/sublittoral-animation.mp4";
   stage.appendChild(video);
 
   marks.classList.add("is-waiting");
