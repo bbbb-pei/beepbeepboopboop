@@ -14,7 +14,11 @@
 
   var marks = document.querySelector(".series-marks");
   var stage = document.querySelector(".series-stage");
-  if (!marks || !stage) return;
+  var root = document.documentElement;
+  if (!marks || !stage) {
+    root.classList.remove("mockup-animate");
+    return;
+  }
 
   var video = document.createElement("video");
   video.className = "series-animation";
@@ -27,6 +31,10 @@
   video.src = "/sublittoral/assets/sublittoral-animation.mp4";
   stage.appendChild(video);
 
+  // Hand the hiding over from the early class in the head to is-waiting, which
+  // main.js removes when the animation ends. Both hide the same things, so
+  // nothing changes on screen and nothing fades out.
   marks.classList.add("is-waiting");
   stage.classList.add("is-waiting");
+  root.classList.remove("mockup-animate");
 })();

@@ -16,6 +16,14 @@
   text-align: right;
 }
 
+/* With ?animate, the logos and text start hidden, before the page is first drawn
+   (class added by a script in the head). mockups.js then hands over to the
+   is-waiting classes, so they only ever fade in, after the animation. */
+.mockup-animate .series-mark,
+.mockup-animate .series-under {
+  opacity: 0;
+}
+
 /* "play animation" link, centred on its own line under the nav (mockups.js) */
 .text-page .mockup-nav:has(+ .mockup-play) {
   margin-bottom: 0.5rem;
