@@ -4,7 +4,7 @@
   box-sizing: border-box;
 }
 
-/* Dark mode (default) */
+/* Dark mode is the default. Contrast ratios are against --color-bg unless noted. */
 :root {
   /* Backgrounds and surfaces */
   --color-bg:              #031519;
@@ -40,13 +40,12 @@
   --color-accent-text:     #e07a5f;
   --color-accent-tint:     rgba(224, 122, 95, 0.15);
 
-  /* Highlight: focus rings, lit glyph cells, focused borders (non-text, needs 3:1) */
+  /* Focus rings and focused borders (non-text, needs 3:1) */
   --color-highlight:       var(--color-primary);
 
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
-/* Light mode */
 @media (prefers-color-scheme: light) {
   :root {
     /* Backgrounds and surfaces */
@@ -63,9 +62,9 @@
     /* Text */
     --color-text:            #031519; /* 18.66:1 */
     --color-text-muted:      #4f6b6d; /* 5.74:1 on bg, 4.90:1 on surface-hover */
-    --color-text-on-fill:    #031519; /* unchanged: fills stay the same */
+    --color-text-on-fill:    #031519;
 
-    /* Primary: fill unchanged, darker shade for text. Hovers go darker in light mode. */
+    /* Fills are unchanged; text uses a darker shade and hovers go darker. */
     --color-primary:         #10c8d4; /* fill with dark text, 9.10:1 */
     --color-primary-hover:   #0eb3be; /* fill with dark text, 7.30:1 */
     --color-primary-text:    #0b6e75; /* 6.00:1 on bg, 5.12:1 on surface-hover */
@@ -83,7 +82,7 @@
     --color-accent-text:     #a8472f; /* 5.82:1 on bg */
     --color-accent-tint:     rgba(224, 122, 95, 0.15);
 
-    /* Bright primary is only 2.05:1 on white, so use the text shade */
+    /* Primary is only 2.05:1 on white */
     --color-highlight:       var(--color-primary-text);
   }
 }
@@ -99,7 +98,7 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--color-bg);
-  /* faint dot grid */
+  /* Dot grid */
   background-image: radial-gradient(var(--color-grid) 1px, transparent 1px);
   background-size: 24px 24px;
   background-position: -12px -12px;
@@ -110,7 +109,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* registration marks in the four corners */
+/* Corner registration marks */
 body::before {
   content: "";
   position: fixed;
@@ -134,7 +133,6 @@ body::before {
   color: var(--color-text-muted);
 }
 
-/* hidden on screen, still read by screen readers */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -162,82 +160,7 @@ main {
   text-align: center;
 }
 
-/* ---------- header ---------- */
-
-.instrument {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem; /* space between the synth and the title */
-}
-
-.glyph {
-  display: grid;
-  grid-template-columns: repeat(5, 10px);
-  gap: 2px;
-  touch-action: none; /* lets a finger drag across it without scrolling */
-}
-
-.glyph i {
-  width: 10px;
-  height: 10px;
-  background: var(--color-border-subtle);
-  transition: background-color 0.35s;
-}
-
-.glyph i.on {
-  background: var(--color-highlight);
-}
-
-.glyph i.hit {
-  background: var(--color-accent); /* the cell that's sounding */
-  transition: none;
-}
-
-.sound-on .glyph {
-  cursor: crosshair;
-}
-
-.sound-toggle {
-  display: inline-flex;
-  padding: 4px;
-  color: var(--color-text-muted);
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-
-.sound-toggle[hidden] {
-  display: none;
-}
-
-.sound-toggle svg {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.25;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.sound-toggle .waves,
-.sound-toggle[aria-pressed="true"] .mute {
-  display: none;
-}
-
-.sound-toggle[aria-pressed="true"] .waves {
-  display: inline;
-}
-
-.sound-toggle:hover,
-.sound-toggle[aria-pressed="true"] {
-  color: var(--color-text);
-}
-
-.sound-toggle:focus-visible {
-  outline: 1px solid var(--color-highlight);
-  outline-offset: 3px;
-}
+/* Header */
 
 h1 {
   margin: 0;
@@ -250,9 +173,8 @@ h1 {
   margin: 0.25rem 0 0;
 }
 
-/* ---------- signup ---------- */
+/* Signup */
 
-/* sine wave between the header and signup groups */
 .divider {
   display: block;
   margin: 2.5rem auto;
@@ -261,10 +183,6 @@ h1 {
   stroke-width: 1.25;
   stroke-linecap: round;
   overflow: visible;
-}
-
-.signup {
-  margin-top: 0; /* spacing comes from .divider */
 }
 
 h2 {
@@ -285,15 +203,6 @@ h2 {
 
 .embeddable-buttondown-form:focus-within {
   border-color: var(--color-highlight);
-}
-
-.embeddable-buttondown-form label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
 }
 
 .embeddable-buttondown-form input {
@@ -363,7 +272,7 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- message pages (check-inbox, confirmed) ---------- */
+/* Message pages (check-inbox, confirmed) */
 
 .message {
   margin-top: 3rem;
@@ -378,7 +287,7 @@ a:focus-visible {
   font-size: 12px;
 }
 
-/* ---------- text pages (privacy) ---------- */
+/* Text pages */
 
 .text-page {
   justify-content: flex-start;
@@ -402,7 +311,7 @@ a:focus-visible {
   margin: 0.25rem 0 0;
 }
 
-/* ---------- footer ---------- */
+/* Footer */
 
 footer {
   font-size: 12px;

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sublittoral Zone · beepbeepboopboop</title>
-  <!-- PLACEHOLDER: remove noindex and fill in the description once the series is announced. -->
+  <!-- Remove noindex and add a description once the series is announced. -->
   <meta name="robots" content="noindex">
   <meta name="description" content="">
   <meta name="theme-color" content="#031519" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <!-- LINK PREVIEW: uncomment and fill in once the series artwork exists (image 1200×630).
+  <!-- Link preview: add once the series artwork exists (1200×630).
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://beepbeepboopboop.ca/sublittoral/">
   <meta property="og:title" content="Sublittoral Zone">
@@ -20,16 +20,13 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/sublittoral.css">
   <style>
-    /* MOCKUP: soften the video's left and right edges. A mask fades it out over
-       the outer 12% each side, so it blends into the background instead of
-       stopping at a hard line. The video file itself is unchanged. */
+    /* Fade the video's left and right edges. */
     .series-animation {
       -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
       mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
     }
 
-    /* MOCKUP: full lockup 20% larger than sublittoral.css's clamp(48px, 10vw, 110px).
-       --full-h is its height; set on the page so the text below can clear it too. */
+    /* Full lockup height, 20% larger than in sublittoral.css. */
     .text-page {
       --full-h: clamp(57.6px, 12vw, 132px);
     }
@@ -38,20 +35,14 @@
       height: var(--full-h);
     }
 
-    /* The text starts under the logos floating over the top: their height, a 3rem
-       gap, and on computers some extra room (6% of the screen width, up to 85px).
-       That puts it about halfway between right under the logos and where it sat
-       before, centred in the video's area. (Phones set their own below.) */
+    /* Clear the marks, plus extra room on wider screens. */
     .series-under {
       justify-content: flex-start;
       padding-top: calc(var(--full-h) + 3rem + min(6vw, 85px));
     }
 
-    /* MOCKUP: phones (same breakpoint as sublittoral.css): logo on top, full lockup
-       below, centred. The full lockup is 80% of the text column's width (the screen
-       minus the container's 1.5rem padding each side), which sets --full-h (it is
-       300/1020 as tall as wide). The logo keeps its 80% size from below. The gap is
-       15% of --full-h. The text clears both, plus 3rem, as on the real page. */
+    /* Phones: stack the logo above the full lockup, which spans 80% of the text
+       column (the lockup image is 1020×300). */
     @media (max-width: 600px) {
       .text-page {
         --full-h: calc((100vw - 3rem) * 0.8 * 300 / 1020);
@@ -62,44 +53,32 @@
         gap: calc(var(--full-h) * 0.15);
       }
 
-      /* stacked, so no lining up with the full lockup's centre */
       .series-marks .series-mark:first-child {
         top: 0;
       }
 
       .series-under {
-        /* logo (about 0.81 × --full-h) + gap + full lockup */
+        /* logo + gap + lockup */
         padding-top: calc(var(--full-h) * (0.82 + 0.15 + 1) + 3rem);
       }
     }
 
-    /* MOCKUP: every logo's visible shape is 80% of the full lockup's visible height,
-       and centred on it. Each picture has a little empty space, so the image heights
-       differ a bit:
-         full lockup  1020×300, shape 295 tall (5 empty at the bottom)
-         O            264×300,  shape 298 tall (1 empty top and bottom)
-         S            453×420,  shape 408 tall (12 empty at the top)
-         S pale       449×420,  shape 406 tall (14 at the top)
-         S splash     360×420,  shape 415 tall (5 at the top)
-         S text       470×420,  shape 407 tall (13 at the top)
-       --logo-scale: the logo image's height as a share of --full-h,
-         0.8 × (295/300) × (logo height / logo shape height).
-       --centre: how far to move the logo (as a share of --full-h) so its shape is
-         centred on the full lockup's shape; the images themselves are centred by
-         the flex row.
-       --logo-down: then moves every logo down by the same share of --full-h, by eye,
-         so the full lockup looks centred against it (side by side only; on phones
-         they stack and this is switched off). */
+    /* Size each logo so its visible shape is 80% of the lockup's, and centre it
+       on the lockup. Values are fractions of --full-h and compensate for each
+       image's transparent padding:
+         --logo-scale = 0.8 × (295/300) × (image height / shape height)
+         --centre     = offset that aligns the shape centres
+         --logo-down  = optical nudge, side-by-side layout only
+       Image size / visible shape height:
+         full lockup 1020×300 / 295    S pale   449×420 / 406
+         O            264×300 / 298    S splash 360×420 / 415
+         S            453×420 / 408    S text   470×420 / 407 */
     .series-marks {
-      --logo-down: 0.16; /* 16%: about 21px at full size */
+      --logo-down: 0.16;
     }
 
     .series-mark:first-child {
-      /* O: 5% larger than its 80% height (0.7920 × 1.05). Its outline has the same
-         proportions as S splash's (0.84 vs 0.83 wide for its height), but its shape
-         is lighter (S splash fills about 17% more of its outline), so at the same
-         height it looks smaller. 5% is by eye. */
-      --logo-scale: 0.8316; /* O */
+      --logo-scale: 0.8316; /* O: 0.7920, plus 5% so it looks as large as the S logos */
       --centre: -0.0083;
       height: calc(var(--full-h) * var(--logo-scale));
       position: relative;
@@ -126,9 +105,7 @@
       --centre: -0.0209;
     }
 
-    /* MOCKUP: logo switcher, a small bar fixed to the bottom of the screen (the
-       logos float over the top of the page, so it can't go there). Tap a name to
-       swap the logo; the one shown is in plain text. */
+    /* Logo switcher */
     .logo-switch {
       position: fixed;
       bottom: 1rem;
@@ -151,7 +128,7 @@
       background: none;
       border: 0;
       border-radius: 999px;
-      padding: 0.4rem 0.6rem; /* narrow enough for all five on a small phone */
+      padding: 0.4rem 0.6rem; /* fits all five on a small phone */
       cursor: pointer;
     }
 
@@ -166,7 +143,7 @@
     }
   </style>
   <noscript><style>
-    /* without JavaScript: show the marks and the layer underneath, skip the animation */
+    /* Without JS, skip the animation. */
     .series-marks.is-waiting .series-mark, .series-stage.is-waiting .series-under { opacity: 1; }
     .series-stage.is-waiting .series-animation { opacity: 0; visibility: hidden; }
   </style></noscript>
@@ -175,18 +152,13 @@
   <main class="container text-page">
     <!-- <p class="back dim"><a href="/">&larr; beepbeepboopboop</a></p> -->
 
-    <!-- Logo, then the full lockup, fade in once the animation has played (js/main.js).
-         Without JavaScript they're shown straight away (see the noscript style in the head). -->
     <div class="series-marks is-waiting" aria-hidden="true">
       <img class="series-mark" src="/sublittoral/assets/sublittoral-logo-web.png" alt="" width="264" height="300">
       <img class="series-mark" src="/sublittoral/assets/sublittoral-full-web.png" alt="" width="1020" height="300">
     </div>
 
-    <!-- The animation plays once, then fades out as the marks fade in (js/main.js),
-         revealing the layer underneath. -->
     <div class="series-stage is-waiting">
       <div class="series-under">
-        <!-- text that appears once the animation fades out goes here -->
         <h2>coming soon</h2>
         <p class="dim">sign up for our <a href="/">newsletter</a> to receive information directly</p>
       </div>
@@ -195,14 +167,14 @@
     </div>
 
     <!-- <h1 class="visually-hidden">Sublittoral Zone</h1> -->
-    <p class="dim"><!-- one or two lines about the series --></p>
+    <p class="dim"><!-- TODO: series description --></p>
 
-    <!-- UPCOMING: the next edition, linking to its page.
+    <!-- Next edition
     <h2>next</h2>
     <p><a href="/sublittoral/01/">01</a> &middot; <span class="dim">date</span></p>
     -->
 
-    <!-- PAST: one line per edition, newest first, once there is one.
+    <!-- Past editions, newest first
     <h2>past</h2>
     <p><a href="/sublittoral/01/">01</a> &middot; <span class="dim">date</span></p>
     -->
@@ -216,8 +188,7 @@
     </p>
   </footer>
 
-  <!-- MOCKUP: logo switcher. Each button holds its logo's file and size; tapping one
-       puts it in place of the first image in .series-marks. -->
+  <!-- Logo switcher: swaps the first .series-mark image. -->
   <nav class="logo-switch" aria-label="Logo">
     <button type="button" aria-pressed="true" data-src="/sublittoral/assets/sublittoral-logo-web.png" data-width="264" data-height="300">O</button>
     <button type="button" aria-pressed="false" data-src="/sublittoral/assets/sublittoral-s-web.webp" data-width="453" data-height="420">S</button>

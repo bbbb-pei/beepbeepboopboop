@@ -13,27 +13,6 @@
 <body>
   <main class="container">
     <header>
-      <!-- SYNTH: hidden for now. To bring it back, uncomment this block and the
-           js/synth.js script tag at the bottom of the page.
-           5×5 glyph: js/main.js redraws the pattern on every load,
-           js/synth.js plays a note when a lit square is hovered (once sound is on).
-      <div class="instrument">
-        <div class="glyph" id="glyph" aria-hidden="true">
-          <i class="on"></i><i></i><i></i><i></i><i class="on"></i>
-          <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
-          <i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i>
-          <i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
-          <i class="on"></i><i></i><i></i><i></i><i class="on"></i>
-        </div>
-        <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="false" aria-label="Sound" title="Sound" hidden>
-          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-            <path class="speaker" d="M2 6h3l4-3v10l-4-3H2z" />
-            <path class="waves" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.5 6.5 0 0 1 0 9" />
-            <path class="mute" d="M11 6l4 4M15 6l-4 4" />
-          </svg>
-        </button>
-      </div>
-      -->
       <h1>beepbeepboopboop</h1>
       <p class="meta dim">party time</p>
     </header>
@@ -45,21 +24,20 @@
     <section class="signup" aria-label="mailing list">
       <p class="dim">receive an email when an event is announced</p>
 
-      <!-- BUTTONDOWN FORM: posts to Buttondown in the same tab. Buttondown then sends
-           people to check-inbox.html, and to confirmed.html after they confirm
-           (set in Buttondown: subscription_redirect_url / subscription_confirmation_redirect_url). -->
+      <!-- Buttondown redirects to check-inbox.html, then confirmed.html
+           (subscription_redirect_url, subscription_confirmation_redirect_url). -->
       <form
         action="https://buttondown.com/api/emails/embed-subscribe/beepbeepboopboop"
         method="post"
         class="embeddable-buttondown-form"
       >
-        <label for="bd-email">Email</label>
+        <label for="bd-email" class="visually-hidden">Email</label>
         <input type="email" name="email" id="bd-email" placeholder="email" autocomplete="email" required>
         <input type="hidden" name="embed" value="1">
         <input type="submit" value="subscribe">
       </form>
 
-      <!-- each item is kept whole so lines only break at the separators -->
+      <!-- Spans keep each item on one line when wrapping. -->
       <p class="note dim">
         <span>event announcements only</span> &middot;
         <span>never shared</span> &middot;
@@ -69,7 +47,7 @@
       </p>
     </section>
 
-    <!-- NEXT EVENT: uncomment once Sublittoral 01 is announced. Remove again after it's over.
+    <!-- Next event: show while Sublittoral 01 is upcoming.
     <section class="next-event" aria-label="next event">
       <p>
         <a href="/sublittoral/01/">sublittoral 01</a>
@@ -87,6 +65,5 @@
   </footer>
 
   <script src="/js/main.js"></script>
-  <!-- <script src="/js/synth.js"></script> -->
 </body>
 </html>

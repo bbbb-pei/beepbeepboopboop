@@ -1,25 +1,21 @@
-/* Sublittoral series styles.
-   Loaded only on /sublittoral/ pages, after style.css. Override the colour
-   variables here (both dark and light mode) once the series branding is in. */
+/* Sublittoral series styles, loaded after style.css on /sublittoral/ pages. */
 
-/* Underwater background, in place of the dot grid.
-   A soft glow of surface light sits at the top, and a few light shafts fan
-   down from above and fade out before the middle of the screen, so the text
-   sits on plain background. The shafts sway slowly unless reduced motion is on. */
+/* Underwater background: surface glow and swaying light shafts, faded out
+   before mid-screen. */
 :root {
-  --sea-glow:  rgba(16, 200, 212, 0.09);   /* surface light at the top */
-  --sea-ray:   rgba(94, 235, 243, 0.045);  /* light shafts */
+  --sea-glow:  rgba(16, 200, 212, 0.09);
+  --sea-ray:   rgba(94, 235, 243, 0.045);
 }
 
 @media (prefers-color-scheme: light) {
   :root {
     --sea-glow:  rgba(16, 200, 212, 0.10);
-    --sea-ray:   rgba(255, 255, 255, 0.55); /* light shafts read as brighter water */
+    --sea-ray:   rgba(255, 255, 255, 0.55);
   }
 }
 
 body {
-  background-image: none; /* no dot grid */
+  background-image: none;
 }
 
 @property --ray-sway {
@@ -30,7 +26,7 @@ body {
 
 body::after {
   content: "";
-  position: absolute; /* top of the page, scrolls away with it */
+  position: absolute; /* scrolls away with the page */
   top: 0;
   left: 0;
   right: 0;
@@ -38,7 +34,6 @@ body::after {
   z-index: -1;
   pointer-events: none;
   background:
-    /* shafts from a point above the top left of the screen */
     conic-gradient(from calc(150deg + var(--ray-sway)) at 35% -40%,
       transparent 0deg,
       var(--sea-ray) 3deg, transparent 6deg,
@@ -46,13 +41,11 @@ body::after {
       transparent 24deg, var(--sea-ray) 28deg, transparent 33deg,
       transparent 41deg, var(--sea-ray) 43deg, transparent 45deg,
       transparent 360deg),
-    /* fewer, wider shafts from above the top right */
     conic-gradient(from calc(165deg - var(--ray-sway)) at 70% -50%,
       transparent 0deg,
       transparent 8deg, var(--sea-ray) 12deg, transparent 16deg,
       transparent 30deg, var(--sea-ray) 32deg, transparent 35deg,
       transparent 360deg),
-    /* surface glow */
     radial-gradient(ellipse 90% 45% at 50% 0%, var(--sea-glow), transparent 70%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
   mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
@@ -69,18 +62,14 @@ body::after {
   to   { --ray-sway: 2deg; }
 }
 
-/* Logo and full lockup, side by side at the top, centred.
-   Both share one height (the lockup is much wider), which scales with the screen.
-   They float over the top of the page instead of taking up space, so on landing
-   the video sits at the top on its own. They land over the empty top strip of the
-   video, which is fading out as they fade in. */
+/* Logo and full lockup, overlaid on the top of the video so they take no space. */
 .text-page {
   position: relative;
 }
 
 .series-marks {
   position: absolute;
-  top: 2.5rem; /* same as the container's top padding */
+  top: 2.5rem; /* matches .container padding */
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -97,21 +86,19 @@ body::after {
   width: auto;
   min-width: 0;
   transition: opacity 2.5s ease;
-  transition-delay: 1s; /* the logo starts 1s after the video begins fading out */
+  transition-delay: 1s;
 }
 
-/* hidden until the animation has played; the full lockup follows the logo */
 .series-marks.is-waiting .series-mark {
   opacity: 0;
 }
 
 .series-mark + .series-mark {
-  transition-delay: 2.5s; /* the full lockup follows 1.5s after the logo */
+  transition-delay: 2.5s;
 }
 
-/* The stage holds the animation and, underneath it in the same spot, a layer
-   for text. Wider than the 28rem text column: 92% of the screen width, up to
-   1100px. align-self: center keeps it centred as it spills past the column. */
+/* The video and the text layer stacked in one grid cell, wider than the text
+   column. */
 .series-stage {
   display: grid;
   width: min(92vw, 1100px);
@@ -119,7 +106,6 @@ body::after {
   margin-bottom: 1.5rem;
 }
 
-/* both layers sit in the same grid cell; the video is later in the page, so on top */
 .series-stage > * {
   grid-area: 1 / 1;
 }
@@ -130,20 +116,18 @@ body::after {
   justify-content: center;
   align-items: center;
   text-align: center;
-  /* clear the logos floating over the top (their height plus a gap) */
+  /* clear the overlaid marks */
   padding-top: calc(clamp(48px, 10vw, 110px) + 1.5rem);
   transition: opacity 2.5s ease;
-  transition-delay: 4s; /* the text follows 1.5s after the full lockup */
+  transition-delay: 4s;
 }
 
-/* more room under the logos on phones */
 @media (max-width: 600px) {
   .series-under {
     padding-top: calc(clamp(48px, 10vw, 110px) + 3rem);
   }
 }
 
-/* keep lines a readable length inside the wide stage */
 .series-under > * {
   max-width: 36rem;
 }
@@ -158,11 +142,13 @@ body::after {
   height: auto;
   aspect-ratio: 16 / 9;
   transition: opacity 2.5s ease, visibility 0s linear 2.5s;
+  /* Drops the video's black background out in dark mode. */
+  mix-blend-mode: screen;
 }
 
-/* Once the animation has played, it fades out as the logo and full lockup fade in,
-   and the layer underneath fades in. Before that the layer stays hidden, since
-   the video's black areas are see-through. */
+/* js/main.js removes .is-waiting when the video ends: the video fades out,
+   then the logo, lockup and text fade in. The text stays hidden until then
+   because the blended video is see-through. */
 .series-stage.is-waiting .series-under {
   opacity: 0;
 }
@@ -172,13 +158,7 @@ body::after {
   visibility: hidden;
 }
 
-/* The video is glowing light on black. "screen" drops the black out so it
-   sits on the page background. Dark mode only: on white, screen would wash
-   the whole video out, so light mode keeps the black box. */
-.series-animation {
-  mix-blend-mode: screen;
-}
-
+/* Screen blending washes the video out on white. */
 @media (prefers-color-scheme: light) {
   .series-animation {
     mix-blend-mode: normal;
