@@ -60,7 +60,7 @@
 
       /* stacked, so no lining up with the full lockup's centre */
       .series-marks .series-mark:first-child {
-        translate: none;
+        top: 0;
       }
 
       .series-under {
@@ -94,7 +94,8 @@
       --logo-scale: 0.7920; /* O */
       --centre: -0.0083;
       height: calc(var(--full-h) * var(--logo-scale));
-      translate: 0 calc(var(--full-h) * (var(--centre) + var(--logo-down)));
+      position: relative;
+      top: calc(var(--full-h) * (var(--centre) + var(--logo-down)));
     }
 
     .series-mark:first-child[src*="sublittoral-s-web"] {
