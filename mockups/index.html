@@ -87,11 +87,15 @@
          so the full lockup looks centred against it (side by side only; on phones
          they stack and this is switched off). */
     .series-marks {
-      --logo-down: 0.08; /* 8%: about 10px at full size */
+      --logo-down: 0.16; /* 16%: about 21px at full size */
     }
 
     .series-mark:first-child {
-      --logo-scale: 0.7920; /* O */
+      /* O: 5% larger than its 80% height (0.7920 × 1.05). Its outline has the same
+         proportions as S splash's (0.84 vs 0.83 wide for its height), but its shape
+         is lighter (S splash fills about 17% more of its outline), so at the same
+         height it looks smaller. 5% is by eye. */
+      --logo-scale: 0.8316; /* O */
       --centre: -0.0083;
       height: calc(var(--full-h) * var(--logo-scale));
       position: relative;
