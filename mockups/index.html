@@ -38,9 +38,12 @@
       height: var(--full-h);
     }
 
-    /* the text clears the logos floating over the top (their height plus a gap) */
+    /* The text starts just under the logos floating over the top (their height plus
+       a 3rem gap, the same as on phones), instead of centred in the video's area,
+       which on a wide screen leaves a large gap. */
     .series-under {
-      padding-top: calc(var(--full-h) + 1.5rem);
+      justify-content: flex-start;
+      padding-top: calc(var(--full-h) + 3rem);
     }
 
     /* MOCKUP: phones (same breakpoint as sublittoral.css): logo on top, full lockup
