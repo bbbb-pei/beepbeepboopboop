@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sublittoral Zone · beepbeepboopboop</title>
+  <!-- PLACEHOLDER: remove noindex and fill in the description once the series is announced. -->
+  <meta name="robots" content="noindex">
+  <meta name="description" content="">
+  <meta name="theme-color" content="#031519" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <!-- LINK PREVIEW: uncomment and fill in once the series artwork exists (image 1200×630).
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://beepbeepboopboop.ca/sublittoral/">
+  <meta property="og:title" content="Sublittoral Zone">
+  <meta property="og:description" content="">
+  <meta property="og:image" content="https://beepbeepboopboop.ca/sublittoral/assets/og.png">
+  -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5' shape-rendering='crispEdges'%3E%3Cpath fill='%2310c8d4' d='M0 0h1v1H0zM4 0h1v1H4zM1 1h3v1H1zM0 2h1v1H0zM2 2h1v1H2zM4 2h1v1H4zM1 3h3v1H1zM0 4h1v1H0zM4 4h1v1H4z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/sublittoral.css">
+  <style>
+    /* MOCKUP: soften the video's left and right edges. A mask fades it out over
+       the outer 12% each side, so it blends into the background instead of
+       stopping at a hard line. The video file itself is unchanged. */
+    .series-animation {
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    /* MOCKUP: full lockup 20% larger than sublittoral.css's clamp(48px, 10vw, 110px).
+       --full-h is its height; set on the page so the text below can clear it too. */
+    .text-page {
+      --full-h: clamp(57.6px, 12vw, 132px);
+    }
+
+    .series-mark + .series-mark {
+      height: var(--full-h);
+    }
+
+    /* the text clears the logos floating over the top (their height plus a gap) */
+    .series-under {
+      padding-top: calc(var(--full-h) + 1.5rem);
+    }
+
+    /* MOCKUP: phones (same breakpoint as sublittoral.css): logo on top, full lockup
+       below, centred. The full lockup is 80% of the text column's width (the screen
+       minus the container's 1.5rem padding each side), which sets --full-h (it is
+       300/1020 as tall as wide). The logo keeps its 80% size from below. The gap is
+       15% of --full-h. The text clears both, plus 3rem, as on the real page. */
+    @media (max-width: 600px) {
+      .text-page {
+        --full-h: calc((100vw - 3rem) * 0.8 * 300 / 1020);
+      }
+
+      .series-marks {
+        flex-direction: column;
+        gap: calc(var(--full-h) * 0.15);
+      }
+
+      /* stacked, so no lining up with the full lockup's centre */
+      .series-marks .series-mark:first-child {
+        translate: none;
+      }
+
+      .series-under {
+        /* logo (about 0.81 × --full-h) + gap + full lockup */
+        padding-top: calc(var(--full-h) * (0.82 + 0.15 + 1) + 3rem);
+      }
+    }
+
+    /* MOCKUP: every logo's visible shape is 80% of the full lockup's visible height,
+       and centred on it. Each picture has a little empty space, so the image heights
+       differ a bit:
+         full lockup  1020×300, shape 295 tall (5 empty at the bottom)
+         O            264×300,  shape 298 tall (1 empty top and bottom)
+         S            453×420,  shape 408 tall (12 empty at the top)
+         S pale       449×420,  shape 406 tall (14 at the top)
+         S splash     360×420,  shape 415 tall (5 at the top)
+         S text       470×420,  shape 407 tall (13 at the top)
+       --logo-scale: the logo image's height as a share of --full-h,
+         0.8 × (295/300) × (logo height / logo shape height).
+       --centre: how far to move the logo (as a share of --full-h) so its shape is
+         centred on the full lockup's shape; the images themselves are centred by
+         the flex row.
+       --logo-down: then moves every logo down by the same share of --full-h, by eye,
+         so the full lockup looks centred against it (side by side only; on phones
+         they stack and this is switched off). */
+    .series-marks {
+      --logo-down: 0.08; /* 8%: about 10px at full size */
+    }
+
+    .series-mark:first-child {
+      --logo-scale: 0.7920; /* O */
+      --centre: -0.0083;
+      height: calc(var(--full-h) * var(--logo-scale));
+      translate: 0 calc(var(--full-h) * (var(--centre) + var(--logo-down)));
+    }
+
+    .series-mark:first-child[src*="sublittoral-s-web"] {
+      --logo-scale: 0.8098;
+      --centre: -0.0199;
+    }
+
+    .series-mark:first-child[src*="sublittoral-s-pale"] {
+      --logo-scale: 0.8138;
+      --centre: -0.0219;
+    }
+
+    .series-mark:first-child[src*="sublittoral-s-splash"] {
+      --logo-scale: 0.7961;
+      --centre: -0.0131;
+    }
+
+    .series-mark:first-child[src*="sublittoral-s-text"] {
+      --logo-scale: 0.8118;
+      --centre: -0.0209;
+    }
+
+    /* MOCKUP: logo switcher, a small bar fixed to the bottom of the screen (the
+       logos float over the top of the page, so it can't go there). Tap a name to
+       swap the logo; the one shown is in plain text. */
+    .logo-switch {
+      position: fixed;
+      bottom: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      gap: 0.25rem;
+      padding: 0.25rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .logo-switch button {
+      font: inherit;
+      font-size: 12px;
+      color: var(--color-primary-text);
+      background: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.4rem 0.6rem; /* narrow enough for all five on a small phone */
+      cursor: pointer;
+    }
+
+    .logo-switch button:hover {
+      color: var(--color-primary-hover);
+    }
+
+    .logo-switch button[aria-pressed="true"] {
+      color: var(--color-text);
+      background: var(--color-surface-raised);
+      cursor: default;
+    }
+  </style>
+  <noscript><style>
+    /* without JavaScript: show the marks and the layer underneath, skip the animation */
+    .series-marks.is-waiting .series-mark, .series-stage.is-waiting .series-under { opacity: 1; }
+    .series-stage.is-waiting .series-animation { opacity: 0; visibility: hidden; }
+  </style></noscript>
+</head>
+<body>
+  <main class="container text-page">
+    <!-- <p class="back dim"><a href="/">&larr; beepbeepboopboop</a></p> -->
+
+    <!-- Logo, then the full lockup, fade in once the animation has played (js/main.js).
+         Without JavaScript they're shown straight away (see the noscript style in the head). -->
+    <div class="series-marks is-waiting" aria-hidden="true">
+      <img class="series-mark" src="/sublittoral/assets/sublittoral-logo-web.png" alt="" width="264" height="300">
+      <img class="series-mark" src="/sublittoral/assets/sublittoral-full-web.png" alt="" width="1020" height="300">
+    </div>
+
+    <!-- The animation plays once, then fades out as the marks fade in (js/main.js),
+         revealing the layer underneath. -->
+    <div class="series-stage is-waiting">
+      <div class="series-under">
+        <!-- text that appears once the animation fades out goes here -->
+        <!-- PLACEHOLDER: lorem ipsum, replace with real copy -->
+        <h2>Lorem ipsum dolor</h2>
+        <p class="dim">Sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        <p class="dim">Ut enim ad minim veniam &middot; quis nostrud &middot; exercitation ullamco</p>
+      </div>
+      <video class="series-animation" src="/sublittoral/assets/sublittoral-animation.mp4"
+        autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+    </div>
+
+    <!-- <h1 class="visually-hidden">Sublittoral Zone</h1> -->
+    <p class="dim"><!-- one or two lines about the series --></p>
+
+    <!-- UPCOMING: the next edition, linking to its page.
+    <h2>next</h2>
+    <p><a href="/sublittoral/01/">01</a> &middot; <span class="dim">date</span></p>
+    -->
+
+    <!-- PAST: one line per edition, newest first, once there is one.
+    <h2>past</h2>
+    <p><a href="/sublittoral/01/">01</a> &middot; <span class="dim">date</span></p>
+    -->
+
+  </main>
+
+  <footer class="container">
+    <p class="dim">
+      &copy; <span id="year">2026</span> beepbeepboopboop
+      &middot; <a href="mailto:contact@beepbeepboopboop.ca">contact@beepbeepboopboop.ca</a>
+    </p>
+  </footer>
+
+  <!-- MOCKUP: logo switcher. Each button holds its logo's file and size; tapping one
+       puts it in place of the first image in .series-marks. -->
+  <nav class="logo-switch" aria-label="Logo">
+    <button type="button" aria-pressed="true" data-src="/sublittoral/assets/sublittoral-logo-web.png" data-width="264" data-height="300">O</button>
+    <button type="button" aria-pressed="false" data-src="/sublittoral/assets/sublittoral-s-web.webp" data-width="453" data-height="420">S</button>
+    <button type="button" aria-pressed="false" data-src="/sublittoral/assets/sublittoral-s-pale-web.webp" data-width="449" data-height="420">S pale</button>
+    <button type="button" aria-pressed="false" data-src="/sublittoral/assets/sublittoral-s-splash-web.webp" data-width="360" data-height="420">S splash</button>
+    <button type="button" aria-pressed="false" data-src="/sublittoral/assets/sublittoral-s-text-web.webp" data-width="470" data-height="420">S text</button>
+  </nav>
+  <script>
+    (function () {
+      var logo = document.querySelector(".series-marks .series-mark");
+      var buttons = document.querySelectorAll(".logo-switch button");
+      buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          logo.width = button.dataset.width;
+          logo.height = button.dataset.height;
+          logo.src = button.dataset.src;
+          buttons.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === button ? "true" : "false");
+          });
+        });
+      });
+    })();
+  </script>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
