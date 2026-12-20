@@ -152,9 +152,9 @@ body::after {
   transition: opacity 2.5s ease, visibility 0s linear 2.5s;
   /* Drops the video's black background out in dark mode. */
   mix-blend-mode: screen;
-  /* Fade the left and right edges. */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  /* The left and right edge fade is baked into the video file (to black,
+     which screen blending makes see-through): a CSS mask on the video made
+     playback lag, especially on phones. */
 }
 
 /* js/main.js removes .is-waiting when the video ends: the video fades out,
@@ -176,15 +176,9 @@ body::after {
   }
 }
 
-/* Phones: full-width video, with a narrower edge fade so less of the
-   lettering is faded. */
+/* Phones: full-width video. */
 @media (max-width: 600px) {
   .series-stage {
     width: 100vw;
-  }
-
-  .series-animation {
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
   }
 }
