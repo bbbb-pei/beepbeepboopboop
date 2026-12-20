@@ -65,6 +65,14 @@ body::after {
 /* Logo and full lockup, overlaid on the top of the video so they take no space. */
 .text-page {
   position: relative;
+  --mark-h: clamp(48px, 12.5vw, 150px);
+}
+
+/* Larger on phones, so the pair spans most of the width. */
+@media (max-width: 600px) {
+  .text-page {
+    --mark-h: 17vw;
+  }
 }
 
 .series-marks {
@@ -82,7 +90,7 @@ body::after {
 
 .series-mark {
   display: block;
-  height: clamp(48px, 10vw, 110px);
+  height: var(--mark-h);
   width: auto;
   min-width: 0;
   transition: opacity 2.5s ease;
@@ -117,14 +125,14 @@ body::after {
   align-items: center;
   text-align: center;
   /* clear the overlaid marks */
-  padding-top: calc(clamp(48px, 10vw, 110px) + 1.5rem);
+  padding-top: calc(var(--mark-h) + 1.5rem);
   transition: opacity 2.5s ease;
   transition-delay: 4s;
 }
 
 @media (max-width: 600px) {
   .series-under {
-    padding-top: calc(clamp(48px, 10vw, 110px) + 3rem);
+    padding-top: calc(var(--mark-h) + 3rem);
   }
 }
 
@@ -144,6 +152,9 @@ body::after {
   transition: opacity 2.5s ease, visibility 0s linear 2.5s;
   /* Drops the video's black background out in dark mode. */
   mix-blend-mode: screen;
+  /* Fade the left and right edges. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
 }
 
 /* js/main.js removes .is-waiting when the video ends: the video fades out,
