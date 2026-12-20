@@ -175,3 +175,16 @@ body::after {
     mix-blend-mode: normal;
   }
 }
+
+/* Phones: full-width video, with a narrower edge fade so less of the
+   lettering is faded. */
+@media (max-width: 600px) {
+  .series-stage {
+    width: 100vw;
+  }
+
+  .series-animation {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+}
